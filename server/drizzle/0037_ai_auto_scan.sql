@@ -1,0 +1,1 @@
+ALTER TABLE "ai_analyses" ADD COLUMN "auto_scan" boolean DEFAULT false NOT NULL;

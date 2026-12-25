@@ -1,0 +1,1 @@
+ALTER TABLE "user_settings" ADD COLUMN "meal_reminder_style" "reminder_style_type" DEFAULT 'notification' NOT NULL;

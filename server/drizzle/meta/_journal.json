@@ -1,0 +1,370 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1790878256033,
+      "tag": "0000_initial_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790878258232,
+      "tag": "0001_auth_trigger_and_lockdown",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790880787324,
+      "tag": "0002_settings_water_devices",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1790881580552,
+      "tag": "0003_daily_report_marker",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1790925057937,
+      "tag": "0004_exercise_and_favorite_meals",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1790925371681,
+      "tag": "0005_food_barcode",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1790929841827,
+      "tag": "0006_food_rating_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1790939582231,
+      "tag": "0007_food_ideas",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1790965666755,
+      "tag": "0008_food_product_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1790966635851,
+      "tag": "0009_own_auth",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1790966784132,
+      "tag": "0010_runs",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1790968888186,
+      "tag": "0011_admin_picks_and_flags",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1790969020380,
+      "tag": "0012_otp_purpose",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1790997508531,
+      "tag": "0013_control_panel",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1790998720802,
+      "tag": "0014_panel_settings_and_owners",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1790999210863,
+      "tag": "0015_apple_sign_in",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1791015939242,
+      "tag": "0016_community",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1791032971131,
+      "tag": "0017_community_comments",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1791039709240,
+      "tag": "0018_community_runs",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1791039904565,
+      "tag": "0019_food_rating_score",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1791058784966,
+      "tag": "0020_profile_username",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1791105462244,
+      "tag": "0021_control_panel_prefix",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1791105657326,
+      "tag": "0022_exercise_single_activity",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1791106877592,
+      "tag": "0023_profile_first_last_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1791107349607,
+      "tag": "0024_drop_full_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1791110519643,
+      "tag": "0025_report_format_and_shared_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1791111846474,
+      "tag": "0026_meal_reminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1791123321912,
+      "tag": "0027_meal_reminder_style",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1791180613606,
+      "tag": "0028_bug_bash_runs_reminders_picks",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1791198621743,
+      "tag": "0029_goal_bulk_up",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1791200203210,
+      "tag": "0030_food_name_lookup_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1791212185758,
+      "tag": "0031_report_shares_and_dietitians",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1791222424256,
+      "tag": "0032_dietitian_mode_and_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1791235539882,
+      "tag": "0033_activity_title",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1791236371191,
+      "tag": "0034_dietitian_library_cooking_chat_replies",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1791237851223,
+      "tag": "0035_pick_buy_link",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1791388797892,
+      "tag": "0036_dietitian_referrals",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1791466227686,
+      "tag": "0037_ai_auto_scan",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1791479186145,
+      "tag": "0038_featured_foods_and_food_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1791569107069,
+      "tag": "0039_daily_report_email_default",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1791570362294,
+      "tag": "0040_fasts",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1791581260445,
+      "tag": "0041_allergies_and_health",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1791670133131,
+      "tag": "0042_reminder_sound",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1791671484102,
+      "tag": "0043_system_properties",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1791671769044,
+      "tag": "0044_map_switches",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1791672188167,
+      "tag": "0045_system_properties_seed",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1791739518386,
+      "tag": "0046_like_reactions",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1792094034444,
+      "tag": "0047_ai_found_products",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1792524526683,
+      "tag": "0048_reminders_on_by_default",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1792606620366,
+      "tag": "0049_nutri_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1792608416584,
+      "tag": "0050_terms_acceptance",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1792932012677,
+      "tag": "0051_run_max_speed_elevation",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "daily_picks" ADD COLUMN "buy_url" text;

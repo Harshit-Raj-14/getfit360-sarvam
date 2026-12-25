@@ -1,0 +1,1 @@
+ALTER TYPE "public"."goal_kind" ADD VALUE 'bulk';

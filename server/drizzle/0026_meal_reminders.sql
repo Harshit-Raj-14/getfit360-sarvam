@@ -1,0 +1,2 @@
+ALTER TABLE "user_settings" ADD COLUMN "meal_reminder_enabled" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "user_settings" ADD COLUMN "meal_times" jsonb DEFAULT '{"breakfast":"08:30","lunch":"13:00","snack":"17:00","dinner":"20:30"}'::jsonb NOT NULL;

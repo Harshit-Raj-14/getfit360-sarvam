@@ -1,0 +1,1 @@
+ALTER TABLE "user_settings" ALTER COLUMN "daily_report_email" SET DEFAULT true;

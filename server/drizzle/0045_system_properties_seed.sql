@@ -1,0 +1,35 @@
+-- The settings that moved out of .env (lib/properties.ts), with the values they had there by
+-- default. Change them in the control panel (System properties), per environment or for all.
+-- A row already there is left as it is. The map switches are seeded by 0044_map_switches.sql.
+insert into public.system_properties (key, environment, value, note) values
+  ('AI_PROVIDER_TEXT', 'all', '', 'AI: Provider tried first for typed meals. Empty: the first in the fallback chain.'),
+  ('AI_PROVIDER_IMAGE', 'all', '', 'AI: Provider tried first for meal photos. Empty: the first in the fallback chain.'),
+  ('AI_FALLBACK_CHAIN', 'all', '', 'AI: Providers tried next, in order, comma separated. Any other provider with a key comes after them.'),
+  ('AI_DISABLED_PROVIDERS', 'all', '', 'AI: Providers not used at all, even with a key, comma separated.'),
+  ('AI_TIMEOUT_MS', 'all', '20000', 'AI: How long one model gets to answer before the next is tried, in milliseconds.'),
+  ('AI_DAILY_QUOTA', 'all', '30', 'AI: AI requests one user may make in 24 hours.'),
+  ('AI_AUTOSCAN_DAILY_QUOTA', 'all', '8', 'AI: Gallery photos auto-scan may send per user in 24 hours, apart from the daily quota.'),
+  ('AI_REUSE_TEXT_DAYS', 'all', '0', 'AI: Days the answer to a typed meal is reused when the same user types the same words. 0: never. Set back to 0 while changing the prompts.'),
+  ('GROQ_MODEL', 'all', 'openai/gpt-oss-120b', 'Groq: Model for typed meals.'),
+  ('GROQ_VISION_MODEL', 'all', 'qwen/qwen3.8-27b', 'Groq: Model for meal photos. It has to read images.'),
+  ('GEMINI_MODEL', 'all', 'gemini-3.8-flash', 'Gemini: Model tried first.'),
+  ('GEMINI_FALLBACK_MODELS', 'all', 'gemini-3.7-flash,gemini-3.5-flash,gemini-3.1-flash-lite', 'Gemini: Models tried when the first is busy, in order, comma separated.'),
+  ('GEMINI_THINKING_LEVEL', 'all', 'low', 'Gemini: minimal, low, medium or high: less is faster. Empty: left to the model. Only for a model that takes a thinking level. Was low in the development and production .env files.'),
+  ('OPENAI_MODEL', 'all', 'gpt-5', 'OpenAI: Model used.'),
+  ('ANTHROPIC_MODEL', 'all', 'claude-opus-5-5', 'Claude: Model used.'),
+  ('ANTHROPIC_EFFORT', 'all', 'medium', 'Claude: low, medium, high, xhigh or max.'),
+  ('ACCESS_TOKEN_TTL_MIN', 'all', '90', 'Sign-in: Minutes an access token lasts. The app renews it by itself.'),
+  ('SESSION_IDLE_DAYS', 'all', '0', 'Sign-in: A session not used for this many days ends. 0: it lasts until the user signs out.'),
+  ('OTP_TTL_MIN', 'all', '10', 'Sign-in: Minutes a sign-in code stays valid.'),
+  ('OTP_MAX_ATTEMPTS', 'all', '5', 'Sign-in: Wrong tries allowed on one code.'),
+  ('OTP_RESEND_COOLDOWN_SEC', 'all', '30', 'Sign-in: Seconds before another code can be asked for.'),
+  ('OTP_MAX_PER_HOUR', 'all', '6', 'Sign-in: Codes one email or phone number may be sent in an hour.'),
+  ('SMS_OTP_TEMPLATE', 'all', '', 'Sign-in: Wording of the code text message, with {code} and {minutes} (and {hash} to place the Android signature). Empty: the built-in wording.'),
+  ('ACCOUNT_STATE_CACHE_TTL_SEC', 'all', '30', 'Sign-in: Seconds an account’s suspended state and a session’s sign-out are remembered on each server.'),
+  ('PANEL_SESSION_HOURS', 'all', '8', 'Sign-in: Hours a control panel sign-in lasts.'),
+  ('AUTH_RATE_LIMIT_MAX', 'all', '30', 'Rate limits: Sign-in attempts per network address in the window.'),
+  ('SESSION_RATE_LIMIT_MAX', 'all', '600', 'Rate limits: Token renewals per network address in the window. Keep it high: phones share addresses.'),
+  ('OTP_SEND_RATE_LIMIT_MAX', 'all', '5', 'Rate limits: Code requests per email or phone number in the window.'),
+  ('MAP_RATE_LIMIT_MAX', 'all', '240', 'Rate limits: Map pictures one user may ask for in an hour.'),
+  ('REFERRAL_RATE_LIMIT_MAX', 'all', '20', 'Rate limits: Referral codes one user may look up or use in ten minutes.')
+on conflict (key, environment) do nothing;

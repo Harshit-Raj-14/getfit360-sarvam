@@ -1,0 +1,1 @@
+ALTER TABLE "user_settings" ADD COLUMN "last_daily_report_date" date;

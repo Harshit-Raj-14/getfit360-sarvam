@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.expo/
+
+*.bin
+*.lock
+*.properties
+
+
+# Personal hackathon plan, not part of the project
+/hackathon-plan.html
