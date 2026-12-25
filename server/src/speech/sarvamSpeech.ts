@@ -1,0 +1,69 @@
+import { env } from '../lib/env';
+import { AppError } from '../lib/errors';
+import { logger } from '../lib/logger';
+
+// Sarvam AI's speech models: Saaras turns what the user says into words, Bulbul reads the
+// coach's answer aloud. Neither the recording nor the spoken answer is stored.
+
+const BASE = 'https://api.sarvam.ai';
+const TIMEOUT_MS = 20_000;
+
+/** The languages Bulbul speaks, by the code Sarvam gives them. */
+export const SPOKEN_LANGUAGES = {
+  'hi-IN': 'Hindi',
+  'bn-IN': 'Bengali',
+  'gu-IN': 'Gujarati',
+  'kn-IN': 'Kannada',
+  'ml-IN': 'Malayalam',
+  'mr-IN': 'Marathi',
+  'od-IN': 'Odia',
+  'pa-IN': 'Punjabi',
+  'ta-IN': 'Tamil',
+  'te-IN': 'Telugu',
+  'en-IN': 'English',
+} as const;
+export type SpokenLanguage = keyof typeof SPOKEN_LANGUAGES;
+export const spokenLanguageCodes = Object.keys(SPOKEN_LANGUAGES) as [SpokenLanguage, ...SpokenLanguage[]];
+
+/** What phones and browsers record in, and the file ending that goes with it. */
+export const AUDIO_TYPES = { 'audio/webm': 'webm', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/wav': 'wav', 'audio/mpeg': 'mp3' } as const;
+export type AudioType = keyof typeof AUDIO_TYPES;
+
+async function call(path: string, body: FormData | string): Promise<Record<string, any>> {
+  if (!env.SARVAM_API_KEY) throw new AppError(503, 'AI_NOT_CONFIGURED', 'Voice is not set up on this server');
+  try {
+    const response = await fetch(`${BASE}${path}`, {
+      method: 'POST',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      headers: { 'api-subscription-key': env.SARVAM_API_KEY, ...(typeof body === 'string' && { 'Content-Type': 'application/json' }) },
+      body,
+    });
+    if (!response.ok) throw new Error(`${response.status}: ${(await response.text()).slice(0, 300)}`);
+    return (await response.json()) as Record<string, any>;
+  } catch (err) {
+    logger.warn({ path, message: err instanceof Error ? err.message : String(err) }, 'Sarvam speech failed');
+    throw new AppError(502, 'SPEECH_FAILED', 'Voice is busy right now. Try again in a moment, or type your meal');
+  }
+}
+
+/** The words in a recording of up to 30 seconds, and the language they were in (null when it could not tell). */
+export async function transcribe(audioBase64: string, mediaType: AudioType): Promise<{ text: string; language: string | null }> {
+  const form = new FormData();
+  form.append('file', new Blob([new Uint8Array(Buffer.from(audioBase64, 'base64'))], { type: mediaType }), `meal.${AUDIO_TYPES[mediaType]}`);
+  form.append('model', 'saaras:v4');
+  form.append('mode', 'transcribe');
+  form.append('language_code', 'unknown');
+  const answer = await call('/speech-to-text', form);
+  return { text: String(answer.transcript ?? '').trim(), language: answer.language_code ?? null };
+}
+
+/** Reads a text aloud. Returns an MP3, in Base64. */
+export async function speak(text: string, language: SpokenLanguage): Promise<string> {
+  const answer = await call(
+    '/text-to-speech',
+    JSON.stringify({ text: text.slice(0, 2500), language_code: language, model: 'bulbul:v4-flash', output_audio_codec: 'mp3' }),
+  );
+  const audio = answer.audios?.[0];
+  if (typeof audio !== 'string' || !audio) throw new AppError(502, 'SPEECH_FAILED', 'Voice is busy right now. Try again in a moment');
+  return audio;
+}
