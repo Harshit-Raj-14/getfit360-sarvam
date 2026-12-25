@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#F2574C"/><stop offset="1" stop-color="#D2332D"/></linearGradient></defs><circle cx="512" cy="512" r="512" fill="url(#red)"/>
+  <g transform="translate(512 512) scale(0.8) translate(-510 -506)">
+  <defs>
+    <mask id="leafcut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <path d="M 392 371 C 350 351 300 339 250 335" stroke="#000" stroke-width="11" stroke-linecap="round" fill="none"/>
+    </mask>
+  </defs>
+  <g fill="#FFFFFF">
+    <path d="M 474 150 A 38 38 0 0 1 550 150 L 550 440 C 550 500 540 520 540 556 C 540 610 622 610 622 690 L 622 730 L 588 730 A 14 14 0 0 0 560 730 L 526 730 A 14 14 0 0 0 498 730 L 464 730 A 14 14 0 0 0 436 730 L 402 730 L 402 690 C 402 610 484 610 484 556 C 484 520 474 500 474 440 Z"/>
+    <rect x="402" y="700" width="34" height="200" rx="17"/><rect x="464" y="700" width="34" height="200" rx="17"/><rect x="526" y="700" width="34" height="200" rx="17"/><rect x="588" y="700" width="34" height="200" rx="17"/>
+    <path d="M 546 250 C 570 205 660 200 698 250 C 694 225 680 200 664 186 C 640 192 600 180 596 150 C 592 118 615 96 648 96 C 676 96 700 108 706 128 C 708 138 712 146 716 152 C 770 180 826 230 832 290 C 836 332 812 362 772 364 C 720 368 620 372 546 336 Z"/>
+    <path d="M 432 394 C 384 288 268 266 192 320 C 246 424 372 434 432 394 Z" mask="url(#leafcut)"/>
+    <path d="M 488 505 C 480 440 462 408 408 380" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+  </g></g>
+</svg>
