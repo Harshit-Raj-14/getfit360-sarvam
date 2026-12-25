@@ -1,0 +1,92 @@
+import { AudioModule, RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder } from 'expo-audio';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Platform } from 'react-native';
+import { transcribeSpeech } from '@/hooks/queries';
+import { fileAsBase64 } from '@/lib/photo';
+
+// Records what the user says and sends it to the server, where Sarvam's Saaras turns it into
+// words. It works out the language by itself, so nobody has to choose one.
+
+/** Saaras takes up to 30 seconds at a time. */
+const MAX_MS = 28_000;
+/** Shorter than this is a slip of the finger, not a meal. */
+const MIN_MS = 500;
+/** One channel is enough for a voice, and keeps the upload small. */
+const RECORDING = { ...RecordingPresets.HIGH_QUALITY, numberOfChannels: 1, bitRate: 64_000, web: { mimeType: 'audio/webm', bitsPerSecond: 64_000 } };
+const TYPES = ['audio/webm', 'audio/mp4', 'audio/ogg', 'audio/wav', 'audio/mpeg'];
+
+const supported = Platform.OS !== 'web' || (typeof navigator !== 'undefined' && !!navigator.mediaDevices && typeof MediaRecorder !== 'undefined');
+
+/** Sounds play as before once the microphone is off (see lib/sounds.ts). */
+const microphoneOff = () => setAudioModeAsync({ allowsRecording: false, playsInSilentMode: false, interruptionMode: 'mixWithOthers' }).catch(() => {});
+
+export function useSpeech(onText: (text: string, language: string | null) => void) {
+  const recorder = useAudioRecorder(RECORDING);
+  const [listening, setListening] = useState(false);
+  const [working, setWorking] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const startedAt = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const handler = useRef(onText);
+  useEffect(() => {
+    handler.current = onText;
+  }, [onText]);
+
+  const stop = useCallback(async () => {
+    // Zero when nothing is being recorded: the time limit and a tap can both ask to stop.
+    if (!startedAt.current) return;
+    const lasted = Date.now() - startedAt.current;
+    startedAt.current = 0;
+    if (timer.current) clearTimeout(timer.current);
+    setListening(false);
+    setWorking(true);
+    try {
+      await recorder.stop();
+      await microphoneOff();
+      if (lasted < MIN_MS || !recorder.uri) return setError('Tap the microphone, say what you ate, then tap again.');
+      let mediaType = 'audio/mp4';
+      if (Platform.OS === 'web') {
+        const type = (await (await fetch(recorder.uri)).blob()).type.split(';')[0];
+        mediaType = TYPES.includes(type) ? type : 'audio/webm';
+      }
+      const { text, language } = await transcribeSpeech({ audioBase64: await fileAsBase64(recorder.uri), mediaType });
+      if (!text) return setError("Couldn't hear that. Please try again.");
+      handler.current(text, language);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setWorking(false);
+    }
+  }, [recorder]);
+
+  const start = useCallback(async () => {
+    setError(null);
+    try {
+      const permission = await requestRecordingPermissionsAsync();
+      if (!permission.granted) return setError('Allow microphone access in Settings to log a meal by voice.');
+      await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true, interruptionMode: 'doNotMix' });
+      await recorder.prepareToRecordAsync();
+      recorder.record();
+      startedAt.current = Date.now();
+      timer.current = setTimeout(stop, MAX_MS);
+      setListening(true);
+    } catch {
+      await microphoneOff();
+      setError("The microphone couldn't be started. Please try again.");
+    }
+  }, [recorder, stop]);
+
+  // Leaving the screen while speaking: the recorder goes with it, so only the rest is put back.
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+      if (startedAt.current) {
+        startedAt.current = 0;
+        void microphoneOff();
+      }
+    },
+    [],
+  );
+
+  return { supported: supported && !!AudioModule, listening, working, error, start, stop };
+}
