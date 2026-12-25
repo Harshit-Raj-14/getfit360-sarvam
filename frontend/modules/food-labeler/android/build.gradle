@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.getfit360'
+version = '1.0.0'
+
+android {
+  namespace "com.getfit360.foodlabeler"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // ML Kit's image labeller with its model inside the app, so it works offline from the first run.
+  implementation 'com.google.mlkit:image-labeling:17.0.9'
+}

@@ -1,0 +1,15 @@
+{
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://full-health-tracker.vercel.app/api/v1",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "185496668667-4hm0rqobfih4r1am8gad0k3e57b4u6qe.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "185496668667-qatvv6253t5qs7824djhpiequ4c890qg.apps.googleusercontent.com"
+      }
+    }
+  }
+}

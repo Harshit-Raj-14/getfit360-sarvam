@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["FoodLabelerModule"]
+  },
+  "android": {
+    "modules": ["com.getfit360.foodlabeler.FoodLabelerModule"]
+  }
+}

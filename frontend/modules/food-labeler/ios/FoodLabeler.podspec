@@ -1,0 +1,19 @@
+Pod::Spec.new do |s|
+  s.name           = 'FoodLabeler'
+  s.version        = '1.0.0'
+  s.summary        = 'Says whether a picture shows food, on the device.'
+  s.description    = 'Labels a picture with Apple Vision, for auto-scan of meal photos.'
+  s.author         = ''
+  s.homepage       = 'https://docs.expo.dev/modules/'
+  s.platforms      = { :ios => '15.1' }
+  s.source         = { git: '' }
+  s.static_framework = true
+
+  s.dependency 'ExpoModulesCore'
+
+  s.pod_target_xcconfig = {
+    'DEFINES_MODULE' => 'YES',
+  }
+
+  s.source_files = "**/*.{h,m,swift}"
+end

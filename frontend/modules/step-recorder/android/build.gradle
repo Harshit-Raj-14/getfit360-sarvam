@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.getfit360'
+version = '1.0.0'
+
+android {
+  namespace "com.getfit360.steprecorder"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // The Recording API on mobile (LocalRecordingClient) arrived in 21.2.0.
+  implementation 'com.google.android.gms:play-services-fitness:21.2.0'
+}

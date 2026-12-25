@@ -1,0 +1,175 @@
+{
+  "expo": {
+    "name": "GetFit 360",
+    "slug": "getfit360",
+    "scheme": "getfit360",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "GetFit 360 uses the camera to log a meal from a photo.",
+        "NSPhotoLibraryUsageDescription": "GetFit 360 lets you pick a meal photo to log and, if you turn on auto-scan, finds the meal photos you take with your camera.",
+        "NSMicrophoneUsageDescription": "GetFit 360 uses the microphone when you log a meal by speaking."
+      },
+      "bundleIdentifier": "com.getfit360.app",
+      "usesAppleSignIn": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#DC3F37",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.getfit360.app",
+      "permissions": [
+        "android.permission.health.READ_STEPS",
+        "android.permission.ACTIVITY_RECOGNITION",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-font",
+        {
+          "ios": {
+            "fonts": [
+              "./node_modules/@expo-google-fonts/outfit/400Regular/Outfit_400Regular.ttf",
+              "./node_modules/@expo-google-fonts/outfit/500Medium/Outfit_500Medium.ttf",
+              "./node_modules/@expo-google-fonts/outfit/600SemiBold/Outfit_600SemiBold.ttf",
+              "./node_modules/@expo-google-fonts/outfit/700Bold/Outfit_700Bold.ttf",
+              "./node_modules/@expo-google-fonts/outfit/800ExtraBold/Outfit_800ExtraBold.ttf"
+            ]
+          },
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "AppSans",
+                "fontDefinitions": [
+                  {
+                    "path": "./node_modules/@expo-google-fonts/outfit/400Regular/Outfit_400Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/outfit/500Medium/Outfit_500Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/outfit/600SemiBold/Outfit_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/outfit/700Bold/Outfit_700Bold.ttf",
+                    "weight": 700
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/outfit/800ExtraBold/Outfit_800ExtraBold.ttf",
+                    "weight": 800
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "expo-splash-screen",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#DC3F37",
+          "sounds": [
+            "./assets/sounds/alarm.wav",
+            "./assets/sounds/alarm_long.wav"
+          ]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "GetFit 360 uses the camera to log a meal from a photo.",
+          "photosPermission": "GetFit 360 lets you pick a meal photo to log and, if you turn on auto-scan, finds the meal photos you take with your camera."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "GetFit 360 lets you pick a meal photo to log and, if you turn on auto-scan, finds the meal photos you take with your camera.",
+          "savePhotosPermission": false,
+          "isAccessMediaLocationEnabled": false,
+          "granularPermissions": [
+            "photo"
+          ]
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "GetFit 360 uses the camera to log a meal from a photo or a menu, and to scan barcodes on packs.",
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "GetFit 360 uses your location to track the route, distance and pace of your run.",
+          "locationAlwaysAndWhenInUsePermission": "GetFit 360 uses your location to keep tracking your run while the screen is off.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": false,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "react-native-health-connect",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "GetFit 360 reads your step count to work out the calories you burn walking."
+        }
+      ],
+      "./plugins/withHealthPrivacyLink",
+      "./plugins/withNoAutofillHighlight",
+      "expo-apple-authentication",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "GetFit 360 uses the microphone when you log a meal by speaking.",
+          "recordAudioAndroid": true,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.185496668667-qatvv6253t5qs7824djhpiequ4c890qg"
+        }
+      ]
+    ],
+    "extra": {
+      "router": {}
+    }
+  }
+}
