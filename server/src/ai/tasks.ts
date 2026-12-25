@@ -1,0 +1,270 @@
+// What we ask the AI and the shape we expect back. Provider-neutral: every provider
+// gets the same prompt and is held to the same schema. The wording itself is in ai/prompts.ts.
+
+import { z } from 'zod';
+import { DIET_TIE_BREAK, FOOD_ESTIMATE, MEAL_ANALYST, MEAL_COACH, MEAL_PHOTO_TASK, MEAL_TEXT_TASK, SPOKEN_COACH } from './prompts';
+import { AiImage, AiJsonRequest } from './types';
+import {
+  ALLERGEN_WORDS,
+  ALLERGENS,
+  type Allergen,
+  CONCERNS,
+  type Condition,
+  CONDITION_WORDS,
+  type HealthConditions,
+  type Level,
+  onlyKnown,
+} from '../lib/health';
+
+// Plain required fields only (no optional, no min/max): the strictest vendor JSON modes
+// accept this. Ranges are enforced afterwards by cleanItems().
+const aiItem = z.object({
+  name: z.string(),
+  quantity: z.number(),
+  unit: z.string(),
+  grams: z.number(),
+  caloriesKcal: z.number(),
+  proteinG: z.number(),
+  carbsG: z.number(),
+  fatG: z.number(),
+  sugarG: z.number(),
+  fiberG: z.number(),
+  sodiumMg: z.number(),
+  confidence: z.number(),
+  /** vegan, veg, egg or nonveg; see DIET_TYPE_FIELDS in ai/prompts. */
+  dietType: z.string(),
+  /** 0 to 1: how sure the AI is of dietType, apart from the portion. */
+  dietConfidence: z.number(),
+  /** Allergens it likely contains, from lib/health ALLERGENS; see ALLERGEN_FIELDS in ai/prompts. */
+  allergens: z.array(z.string()),
+  /** What it carries that matters for a health level, from lib/health CONCERNS. */
+  concerns: z.array(z.string()),
+});
+
+export const mealAnalysisSchema = z.object({
+  items: z.array(aiItem),
+  notes: z.string(),
+});
+
+export const photoAnalysisSchema = z.object({
+  kind: z.string(),
+  items: z.array(aiItem),
+  notes: z.string(),
+});
+
+export const foodEstimateSchema = z.object({
+  isFood: z.boolean(),
+  name: z.string(),
+  servingQty: z.number(),
+  servingUnit: z.string(),
+  servingGrams: z.number(),
+  caloriesKcal: z.number(),
+  proteinG: z.number(),
+  carbsG: z.number(),
+  fatG: z.number(),
+  saturatedFatG: z.number(),
+  sugarG: z.number(),
+  fiberG: z.number(),
+  sodiumMg: z.number(),
+  isBeverage: z.boolean(),
+  fruitVegPct: z.number(),
+});
+
+export const mealRecommendationsSchema = z.object({
+  suggestions: z.array(
+    z.object({
+      title: z.string(),
+      mealType: z.string(),
+      reason: z.string(),
+      items: z.array(aiItem),
+    }),
+  ),
+});
+
+export type AiItem = z.infer<typeof aiItem>;
+
+const MAX_MENU_DISHES = 30;
+
+export interface UserContext {
+  dietPreference?: string | null;
+  mealType?: string | null;
+}
+
+function contextLines(ctx: UserContext): string {
+  const lines = [];
+  if (ctx.mealType) lines.push(`Meal: ${ctx.mealType}.`);
+  if (ctx.dietPreference && ctx.dietPreference !== 'no_preference') lines.push(`The user's diet: ${ctx.dietPreference}.`);
+  return lines.join(' ');
+}
+
+/** What helps tell one food from another when logging a meal: the user's diet and cuisines. */
+export interface IdentifyContext extends UserContext {
+  /** Cuisines the user said they prefer, in plain words. */
+  cuisines?: string[];
+  /** Allergies and health levels: looked for with extra care, so the app can warn. */
+  allergies?: Allergen[];
+  healthConditions?: HealthConditions;
+}
+
+const DIET_HINTS: Record<string, string> = {
+  vegetarian: 'vegetarian (no meat, fish or eggs)',
+  vegan: 'vegan (no meat, fish, eggs, dairy or honey)',
+  eggetarian: 'eggetarian (vegetarian, and eats eggs)',
+  non_vegetarian: 'non-vegetarian (eats meat, fish and eggs)',
+};
+
+/**
+ * The user's diet and cuisines as clues for telling look-alike foods apart (paneer or chicken
+ * tikka, egg or tofu bhurji, a dosa or a crêpe). Only clues: what the user logs is what they
+ * actually ate, so food that clearly is meat is still called meat.
+ */
+function identifyLines(ctx: IdentifyContext): string {
+  const lines = [contextLines({ mealType: ctx.mealType })];
+  const diet = ctx.dietPreference ? DIET_HINTS[ctx.dietPreference] : undefined;
+  if (diet) lines.push(`The user's diet: ${diet}. ${DIET_TIE_BREAK}`);
+  if (ctx.cuisines?.length) {
+    lines.push(`Cuisines the user usually eats: ${ctx.cuisines.join(', ')}. Prefer dishes and preparations from these when unsure.`);
+  }
+  // Not to change what the food is: only to look harder for what matters to this user, so nothing is missed.
+  if (ctx.allergies?.length) {
+    lines.push(
+      `The user is allergic to: ${ctx.allergies.map(a => ALLERGEN_WORDS[a]).join(', ')}. ` +
+        'Check every item with extra care for these, including where they hide (nut pastes in gravies, ghee or butter, a wheat coating, til garnish) and list them in allergens.',
+    );
+  }
+  const levels = Object.entries(ctx.healthConditions ?? {}).filter(([, level]) => level && level !== 'normal') as [Condition, Level][];
+  if (levels.length) {
+    lines.push(`The user's health: ${levels.map(([cond, level]) => `${level} ${CONDITION_WORDS[cond]}`).join(', ')}. Set concerns with care for these.`);
+  }
+  return lines.filter(Boolean).join('\n');
+}
+
+export function mealTextRequest(text: string, ctx: IdentifyContext): AiJsonRequest<z.infer<typeof mealAnalysisSchema>> {
+  return {
+    system: MEAL_ANALYST,
+    prompt: `${identifyLines(ctx)}\n${MEAL_TEXT_TASK}\n\nDescription:\n${text}`.trim(),
+    schema: mealAnalysisSchema,
+    schemaName: 'meal_analysis',
+  };
+}
+
+export function mealImageRequest(
+  image: AiImage,
+  ctx: IdentifyContext & { hint?: string | null },
+): AiJsonRequest<z.infer<typeof photoAnalysisSchema>> {
+  const hint = ctx.hint ? `\nThe user added this note: ${ctx.hint}` : '';
+  return {
+    system: MEAL_ANALYST,
+    prompt: `${identifyLines(ctx)}\n${MEAL_PHOTO_TASK.replace('{maxDishes}', String(MAX_MENU_DISHES))}${hint}`.trim(),
+    image,
+    schema: photoAnalysisSchema,
+    schemaName: 'photo_analysis',
+  };
+}
+
+export type PhotoKind = 'meal' | 'menu';
+
+/** Anything the model says other than "menu" is treated as a photo of food. */
+export const photoKind = (kind: string): PhotoKind => (kind.trim().toLowerCase() === 'menu' ? 'menu' : 'meal');
+
+/** A food or dish the user typed that is not in the catalogue yet: one typical serving of it. */
+export function foodEstimateRequest(name: string): AiJsonRequest<z.infer<typeof foodEstimateSchema>> {
+  return {
+    system: FOOD_ESTIMATE,
+    prompt: `Food: ${name}`,
+    schema: foodEstimateSchema,
+    schemaName: 'food_estimate',
+  };
+}
+
+export const spokenCoachSchema = z.object({ reply: z.string() });
+
+/** What the coach says aloud after a meal logged by voice. */
+export function spokenCoachRequest(ctx: {
+  language: string;
+  foods: string[];
+  dietPreference?: string | null;
+  meal: { caloriesKcal: number; proteinG: number };
+  leftAfter: { caloriesKcal: number; proteinG: number | null } | null;
+}): AiJsonRequest<z.infer<typeof spokenCoachSchema>> {
+  const left = ctx.leftAfter;
+  const lines = [`They ate: ${ctx.foods.join(', ')}.`, `This meal: ${ctx.meal.caloriesKcal} calories, ${ctx.meal.proteinG} grams of protein.`];
+  const diet = ctx.dietPreference ? DIET_HINTS[ctx.dietPreference] : undefined;
+  if (diet) lines.push(`Their diet: ${diet}.`);
+  if (!left) lines.push('They have no daily goal yet.');
+  else if (left.caloriesKcal < 0) lines.push(`After it they are ${-left.caloriesKcal} calories over their goal for the day.`);
+  else lines.push(`After it they have ${left.caloriesKcal} calories left for the day.`);
+  if (left?.proteinG != null) lines.push(left.proteinG > 0 ? `They still need ${left.proteinG} grams of protein.` : 'They have reached their protein goal.');
+  return { system: SPOKEN_COACH.replaceAll('{language}', ctx.language), prompt: lines.join('\n'), schema: spokenCoachSchema, schemaName: 'spoken_coach' };
+}
+
+export interface RecommendationContext extends UserContext {
+  /** Cuisines the user said they prefer, in plain words. */
+  cuisines: string[];
+  remaining: { caloriesKcal: number; proteinG: number; carbsG: number; fatG: number } | null;
+  eatenToday: string[];
+  usualFoods: string[];
+  count: number;
+}
+
+export function mealRecommendationsRequest(
+  ctx: RecommendationContext,
+): AiJsonRequest<z.infer<typeof mealRecommendationsSchema>> {
+  const remaining = ctx.remaining
+    ? `Still available today: ${Math.round(ctx.remaining.caloriesKcal)} kcal, ${Math.round(ctx.remaining.proteinG)} g protein, ${Math.round(ctx.remaining.carbsG)} g carbs, ${Math.round(ctx.remaining.fatG)} g fat. A negative number means the user is already over.`
+    : 'The user has no daily targets yet: suggest balanced meals of moderate size.';
+
+  return {
+    system: MEAL_COACH,
+    prompt: [
+      contextLines(ctx),
+      remaining,
+      ctx.eatenToday.length ? `Already eaten today: ${ctx.eatenToday.join(', ')}.` : 'Nothing logged yet today.',
+      ctx.usualFoods.length ? `Foods this user often eats: ${ctx.usualFoods.join(', ')}.` : '',
+      ctx.cuisines.length ? `Cuisines this user prefers: ${ctx.cuisines.join(', ')}. Lean towards these.` : '',
+      `Suggest ${ctx.count} different meals${ctx.mealType ? ` for ${ctx.mealType}` : ''}.`,
+    ]
+      .filter(Boolean)
+      .join('\n'),
+    schema: mealRecommendationsSchema,
+    schemaName: 'meal_recommendations',
+  };
+}
+
+const round1 = (n: number) => Math.round(n * 10) / 10;
+const atLeastZero = (n: number) => (Number.isFinite(n) && n > 0 ? round1(n) : 0);
+
+/** Brings AI numbers into the ranges the rest of the app accepts, and drops unusable items. */
+export function cleanItems(items: AiItem[]) {
+  return items
+    .filter(i => i.name.trim() !== '' && Number.isFinite(i.quantity) && i.quantity > 0)
+    .map(i => ({
+      name: i.name.trim().slice(0, 200),
+      quantity: round1(i.quantity),
+      unit: i.unit.trim().slice(0, 50) || 'serving',
+      grams: i.grams > 0 ? round1(i.grams) : null,
+      caloriesKcal: atLeastZero(i.caloriesKcal),
+      proteinG: atLeastZero(i.proteinG),
+      carbsG: atLeastZero(i.carbsG),
+      fatG: atLeastZero(i.fatG),
+      sugarG: atLeastZero(i.sugarG),
+      fiberG: atLeastZero(i.fiberG),
+      sodiumMg: atLeastZero(i.sodiumMg),
+      confidence: unit(i.confidence),
+      dietType: dietTypeOf(i.dietType),
+      dietConfidence: unit(i.dietConfidence),
+      allergens: onlyKnown(ALLERGENS, i.allergens),
+      concerns: onlyKnown(CONCERNS, i.concerns),
+    }));
+}
+
+const unit = (n: number) => Math.min(Math.max(Number.isFinite(n) ? n : 0, 0), 1);
+
+export const DIET_TYPES = ['vegan', 'veg', 'egg', 'nonveg'] as const;
+export type DietType = (typeof DIET_TYPES)[number];
+
+/** The AI's word for what kind of food an item is, or null when it gave none the app knows. */
+function dietTypeOf(value: unknown): DietType | null {
+  const word = typeof value === 'string' ? value.trim().toLowerCase().replace(/[^a-z]/g, '') : '';
+  return (DIET_TYPES as readonly string[]).includes(word) ? (word as DietType) : null;
+}
