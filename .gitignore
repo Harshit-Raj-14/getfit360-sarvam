@@ -14,3 +14,6 @@ dist/
 
 # Personal hackathon plan, not part of the project
 /hackathon-plan.html
+
+# Vercel project link
+.vercel/

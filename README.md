@@ -92,10 +92,10 @@ More detail: [server](server/README.md) and [app](frontend/README.md).
 |---|---|
 | `server/` | API: Node, Express, TypeScript, Postgres with Drizzle |
 | `frontend/` | App for Android, iPhone and the web: React Native with Expo |
-| `website/` | Landing page |
+| `website/` | [Landing page](https://getfit360-sarvam.vercel.app) |
 
 ## Good to know
 
 - **Your data:** voice recordings and photos sent for reading are not kept on our server. They are sent to Sarvam to be processed.
 - **Accuracy:** nutrition values are estimates, so every meal can be corrected before it is saved. The coach gives food ideas, not medical advice.
-- **Still to do:** a public link, app screens in Indian languages, and testing voice on real phones.
+- **Still to do:** a public link to the app itself, app screens in Indian languages, and testing voice on real phones.

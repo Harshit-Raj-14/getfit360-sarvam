@@ -1,12 +1,12 @@
 // GetFit 360 landing page
 (() => {
-  // Every "Get the app" button points here.
-  const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.getfit360.app";
+  // Every "View the code" button points here.
+  const CODE_URL = "https://github.com/Harshit-Raj-14/getfit360-sarvam";
   const SCENE_MS = 7000;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.querySelectorAll("[data-play]").forEach((a) => {
-    a.href = PLAY_STORE_URL;
+    a.href = CODE_URL;
     a.target = "_blank";
     a.rel = "noopener";
   });
