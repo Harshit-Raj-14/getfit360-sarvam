@@ -1,0 +1,101 @@
+# GetFit 360
+
+**Say what you ate, in your own language. Your food coach answers aloud.**
+
+GetFit 360 is a health habit app for India. You speak, type or photograph a meal, and it works out the calories and nutrients. When you speak, a coach replies in the same language with an idea for your next meal.
+
+Built for the **Hit the Gym** track of the Sarvam Year-End Hackathon. All of the app's AI runs on Sarvam.
+
+> "दो रोटी, एक कटोरी दाल और एक गिलास छाछ"
+> → the meal is ready to review and save
+> → the coach replies in Hindi
+
+## Why
+
+Logging food is the habit people drop first. Most apps expect you to type in English and search for foods that do not match an Indian plate. Speaking is quicker, and it works for people who would rather not type in English.
+
+## How we use Sarvam
+
+| Sarvam product | What it does here | Code |
+|---|---|---|
+| **Saaras** (`saaras:v4`) | Turns a spoken meal into words and detects the language | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts) |
+| **Sarvam 105B** (`sarvam-105b-conversations`) | Works out foods, portions and nutrients, suggests meals, and writes the coach's reply | [`sarvamProvider.ts`](server/src/ai/providers/sarvamProvider.ts), [`prompts.ts`](server/src/ai/prompts.ts) |
+| **Bulbul** (`bulbul:v4-flash`) | Speaks the coach's reply | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts) |
+| **Document AI** (Extract, `sarvam-vision-v1`) | Names the foods in a meal photo, or the dishes on a menu | [`sarvamVision.ts`](server/src/ai/providers/sarvamVision.ts) |
+
+```mermaid
+flowchart LR
+  V[Speak] --> S[Saaras] --> L[Sarvam 105B]
+  P[Photo] --> D[Document AI] --> L
+  T[Type] --> L
+  L --> R[Review and save]
+  R -- spoken meals --> C[Sarvam 105B writes the reply] --> B[Bulbul speaks it]
+```
+
+**Languages for voice:** Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and English. The app's screens are in English for now.
+
+### What we learned
+
+- **Show the model the schema.** Sarvam 105B follows a JSON schema when asked for one, but about a third of our meals first came back empty or broken. Writing the schema in the prompt as well, and using `sarvam-105b-conversations`, gave 16 complete answers out of 16.
+- **A document model can read a thali.** Document AI is made for documents, but asking Extract for "foods" worked on 5 of the 6 meal photos we tried. It called mango with flattened rice "khichdi".
+
+These were small checks, not a benchmark.
+
+## Run it
+
+You need Node 22 or newer, a Postgres database with file storage ([Supabase](https://supabase.com) has both), and a [Sarvam API key](https://indus.sarvam.ai/key-management).
+
+**1. Server**
+
+```bash
+cd server
+npm install
+cp .env.example .env
+```
+
+Fill in `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AUTH_JWT_SECRET` and `SARVAM_API_KEY` in `.env`. To sign in with an email code, set `AUTH_METHODS=email` and the `SMTP_` values. Then:
+
+```bash
+npm run db:migrate
+npm run db:seed
+npm run dev          # http://localhost:8080
+```
+
+**2. App**, in a second terminal
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+```
+
+In `.env`, set `EXPO_PUBLIC_API_URL=/api/v1` and leave `EXPO_PUBLIC_MOCK` empty. Then:
+
+```bash
+npm run web
+```
+
+**Only want to look around?** Set `EXPO_PUBLIC_MOCK=all` and skip the server. That mode uses sample data and does not call Sarvam.
+
+**Checks**
+
+```bash
+cd server && npm run typecheck && npm test
+cd frontend && npm run typecheck && npm run lint
+```
+
+More detail: [server](server/README.md) and [app](frontend/README.md).
+
+## Project layout
+
+| Folder | What is in it |
+|---|---|
+| `server/` | API: Node, Express, TypeScript, Postgres with Drizzle |
+| `frontend/` | App for Android, iPhone and the web: React Native with Expo |
+| `website/` | Landing page |
+
+## Good to know
+
+- **Your data:** voice recordings and photos sent for reading are not kept on our server. They are sent to Sarvam to be processed.
+- **Accuracy:** nutrition values are estimates, so every meal can be corrected before it is saved. The coach gives food ideas, not medical advice.
+- **Still to do:** a public link, app screens in Indian languages, and testing voice on real phones.
