@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { spokenCoachRequest } from '../src/ai/tasks';
+import { saysRightNumbers, spokenCoachRequest } from '../src/ai/tasks';
 import { env } from '../src/lib/env';
 import { speak, transcribe } from '../src/speech/sarvamSpeech';
 
@@ -33,6 +33,17 @@ describe('Sarvam speech', () => {
     await expect(speak('hi', 'en-IN')).rejects.toMatchObject({ status: 502, code: 'SPEECH_FAILED' });
     env.SARVAM_API_KEY = undefined;
     await expect(speak('hi', 'en-IN')).rejects.toMatchObject({ status: 503, code: 'AI_NOT_CONFIGURED' });
+  });
+
+  it('refuses a coach answer with a wrong number, in any digits', () => {
+    expect(saysRightNumbers('इसमें 376 कैलोरी हैं। 2 रोटी खाइए।', 376)).toBe(true);
+    expect(saysRightNumbers('इसमें ३७६ कैलोरी हैं।', 376)).toBe(true);
+    expect(saysRightNumbers('௩௭௬ கலோரி', 376)).toBe(true);
+    expect(saysRightNumbers('৩৭৬ ক্যালোরি', 376)).toBe(true);
+    expect(saysRightNumbers('That was 1,240 calories, with 700 left.', 1240, [700])).toBe(true);
+    expect(saysRightNumbers('इसमें 276 कैलोरी हैं।', 376)).toBe(false);
+    expect(saysRightNumbers('376 calories, and 900 left.', 376)).toBe(false);
+    expect(saysRightNumbers('दो सौ छिहत्तर कैलोरी', 376)).toBe(false);
   });
 
   it('tells the coach what is left, or how far over the goal the day is', () => {

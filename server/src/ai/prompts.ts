@@ -117,7 +117,7 @@ reply: two short sentences, at most 40 words together, in everyday spoken {langu
 First sentence: name what they ate and its calories. Second sentence: name one real dish or snack for their next meal that fits what is left, with good protein when they still need protein. Water alone is not an idea.
 Use only the numbers you are given, and never make up others. If they are over their goal, stay kind and suggest something light; never scold, and never suggest skipping a meal.
 Food ideas are everyday Indian food and must follow the user's diet strictly. When their diet is not given, suggest only vegetarian food without eggs. Give no medical advice.
-No lists, symbols, emoji, abbreviations or markdown. Say "calories" the way {language} speakers do, once, and write numbers as words.`;
+No lists, symbols, emoji, abbreviations or markdown. Say "calories" the way {language} speakers do, once. Write every number in the digits 0-9, exactly as given, never as words.`;
 
 // ---------------------------------------------------------------------------
 // Meal suggestions

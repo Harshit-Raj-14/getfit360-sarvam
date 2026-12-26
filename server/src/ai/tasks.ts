@@ -179,6 +179,17 @@ export function foodEstimateRequest(name: string): AiJsonRequest<z.infer<typeof 
 
 export const spokenCoachSchema = z.object({ reply: z.string() });
 
+/**
+ * Whether a reply says the meal's calories, and no other large number than those it was given.
+ * With numbers in words the coach once said 276 aloud for a meal of 376; digits can be checked.
+ */
+export function saysRightNumbers(reply: string, calories: number, others: number[] = []): boolean {
+  // Any script's digits, as 0-9: the ten of each script follow each other in Unicode.
+  const plain = reply.replace(/\p{Nd}/gu, d => (/\d/.test(d) ? d : String((d.codePointAt(0)! - 6) % 16)));
+  const said = (plain.match(/\d[\d,]*/g) ?? []).map(n => Number(n.replace(/,/g, '')));
+  return said.includes(calories) && said.every(n => n < 100 || n === calories || others.includes(n));
+}
+
 /** What the coach says aloud after a meal logged by voice. */
 export function spokenCoachRequest(ctx: {
   language: string;
@@ -196,7 +207,10 @@ export function spokenCoachRequest(ctx: {
   else if (left.caloriesKcal < 0) lines.push(`After it they are ${-left.caloriesKcal} calories over their goal for the day.`);
   else lines.push(`After it they have ${left.caloriesKcal} calories left for the day.`);
   if (left?.proteinG != null) lines.push(left.proteinG > 0 ? `They still need ${left.proteinG} grams of protein.` : 'They have reached their protein goal.');
-  return { system: SPOKEN_COACH.replaceAll('{language}', ctx.language), prompt: lines.join('\n'), schema: spokenCoachSchema, schemaName: 'spoken_coach' };
+  // A reply with a wrong number is asked for again, like any answer of the wrong shape.
+  const others = [ctx.meal.proteinG, Math.abs(left?.caloriesKcal ?? 0), Math.abs(left?.proteinG ?? 0)];
+  const checked = spokenCoachSchema.refine(answer => saysRightNumbers(answer.reply, ctx.meal.caloriesKcal, others));
+  return { system: SPOKEN_COACH.replaceAll('{language}', ctx.language), prompt: lines.join('\n'), schema: checked, schemaName: 'spoken_coach' };
 }
 
 export interface RecommendationContext extends UserContext {
