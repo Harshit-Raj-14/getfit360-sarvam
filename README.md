@@ -40,6 +40,7 @@ flowchart LR
 - **Show the model the schema.** Sarvam 105B follows a JSON schema when asked for one, but about a third of our meals first came back empty or broken. Writing the schema in the prompt as well, and using `sarvam-105b-conversations`, gave 16 complete answers out of 16.
 - **A document model can read a thali.** Document AI is made for documents, but asking Extract for "foods" worked on 5 of the 6 meal photos we tried. It called mango with flattened rice "khichdi".
 
+- **Check the numbers a model says.** The coach once said 276 aloud for a meal of 376 calories. It now writes digits, and a reply with a wrong number is asked for again: 33 of 33 were right in 11 languages.
 - **Prism is a good doorkeeper.** It sorted 18 of 18 test phrases into meal or not a meal, in 7 languages. We turn someone away only when it is at least 80% sure.
 
 These were small checks, not a benchmark.
@@ -55,6 +56,8 @@ SARVAM_API_KEY=your_key npm run try    # http://localhost:8090/try
 ```
 
 On Windows, put `SARVAM_API_KEY=your_key` in `server/.env` and run `npm run try`. Say a meal, see the calories and hear the coach. Nothing is saved.
+
+**The full app, without an account:** run `npm install` and `npm run build:guest` in `frontend/`, then start `npm run try` again and open http://localhost:8091. It opens with a sample profile and sample days, and keeps what you log in your browser. The AI is the real one.
 
 ## Run it
 
