@@ -21,6 +21,7 @@ Logging food is the habit people drop first. Most apps expect you to type in Eng
 | **Saaras** (`saaras:v4`) | Turns a spoken meal into words and detects the language | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts) |
 | **Sarvam 105B** (`sarvam-105b-conversations`) | Works out foods, portions and nutrients, suggests meals, and writes the coach's reply | [`sarvamProvider.ts`](server/src/ai/providers/sarvamProvider.ts), [`prompts.ts`](server/src/ai/prompts.ts) |
 | **Bulbul** (`bulbul:v4-flash`) | Speaks the coach's reply | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts) |
+| **Sarvam Prism** (`sarvam-prism`) | On the "Try it" page, decides whether someone described a meal before Sarvam 105B is used | [`prism.ts`](server/src/ai/prism.ts) |
 | **Document AI** (Extract, `sarvam-vision-v1`) | Names the foods in a meal photo, or the dishes on a menu | [`sarvamVision.ts`](server/src/ai/providers/sarvamVision.ts) |
 
 ```mermaid
@@ -39,7 +40,21 @@ flowchart LR
 - **Show the model the schema.** Sarvam 105B follows a JSON schema when asked for one, but about a third of our meals first came back empty or broken. Writing the schema in the prompt as well, and using `sarvam-105b-conversations`, gave 16 complete answers out of 16.
 - **A document model can read a thali.** Document AI is made for documents, but asking Extract for "foods" worked on 5 of the 6 meal photos we tried. It called mango with flattened rice "khichdi".
 
+- **Prism is a good doorkeeper.** It sorted 18 of 18 test phrases into meal or not a meal, in 7 languages. We turn someone away only when it is at least 80% sure.
+
 These were small checks, not a benchmark.
+
+## Try voice in one minute
+
+This needs only a Sarvam API key: no database and no account.
+
+```bash
+cd server
+npm install
+SARVAM_API_KEY=your_key npm run try    # http://localhost:8090/try
+```
+
+On Windows, put `SARVAM_API_KEY=your_key` in `server/.env` and run `npm run try`. Say a meal, see the calories and hear the coach. Nothing is saved.
 
 ## Run it
 

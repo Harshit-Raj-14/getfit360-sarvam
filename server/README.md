@@ -18,6 +18,7 @@ npm run dev              # http://localhost:8080
 | `npm run dev` | Run with reload |
 | `npm run build` / `npm start` | Compile to `dist/` and run |
 | `npm run typecheck` | Type-check only |
+| `npm run try` | The website's "Try it" page on http://localhost:8090/try. Needs only `SARVAM_API_KEY`, and never touches the database |
 | `npm test` | Unit tests (no database or network needed) |
 | `npm run test:e2e` | End-to-end suite against the database in `.env`, with a fake AI provider in place of Sarvam. Creates two throwaway users and deletes them |
 | `npm run db:generate` | After editing `src/db/schema.ts`: generate a migration into `drizzle/` |
@@ -132,6 +133,7 @@ index.ts                 app assembly; one app.use() line per feature router
 src/auth/                middleware / routes / services
 src/v1/routes|services   one routes file and one service file per feature
 src/ai/                  provider contract, registry, router, prompts, Sarvam 105B and Sarvam Vision
+src/try/                 the "Try it" page's API: no account, no database, nothing saved
 src/speech/              Saaras (speech to text) and Bulbul (text to speech)
 src/db/                  Drizzle schema, database handle, seed data
 src/lib/                 env, logger, errors, validation, mail, push, storage, shared rules
