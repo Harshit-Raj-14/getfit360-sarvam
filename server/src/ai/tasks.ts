@@ -190,7 +190,8 @@ export function spokenCoachRequest(ctx: {
   const left = ctx.leftAfter;
   const lines = [`They ate: ${ctx.foods.join(', ')}.`, `This meal: ${ctx.meal.caloriesKcal} calories, ${ctx.meal.proteinG} grams of protein.`];
   const diet = ctx.dietPreference ? DIET_HINTS[ctx.dietPreference] : undefined;
-  if (diet) lines.push(`Their diet: ${diet}.`);
+  // Said here as well as in the system prompt: with that alone it still offered an egg dosa.
+  lines.push(diet ? `Their diet: ${diet}.` : 'Their diet is not known, so the food you suggest must be vegetarian: no egg, meat or fish.');
   if (!left) lines.push('They have no daily goal yet.');
   else if (left.caloriesKcal < 0) lines.push(`After it they are ${-left.caloriesKcal} calories over their goal for the day.`);
   else lines.push(`After it they have ${left.caloriesKcal} calories left for the day.`);

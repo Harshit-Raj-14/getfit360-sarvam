@@ -41,5 +41,6 @@ describe('Sarvam speech', () => {
     expect(ask(900, 30).prompt).toContain('900 calories left');
     expect(ask(-120, -5).prompt).toContain('120 calories over');
     expect(ask(900, 30).system).not.toContain('{language}');
+    expect(ask(900, 30).prompt).toContain('no egg, meat or fish');
   });
 });
