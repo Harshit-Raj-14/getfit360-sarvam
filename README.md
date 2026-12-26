@@ -4,6 +4,8 @@
 
 GetFit 360 is a health habit app for India. You speak, type or photograph a meal, and it works out the calories and nutrients. When you speak, a coach replies in the same language with an idea for your next meal.
 
+**[Open the app](https://getfit360-sarvam.vercel.app/app)** (no account needed) or **[just try the voice coach](https://getfit360-sarvam.vercel.app/try)**.
+
 Built for the **Hit the Gym** track of the Sarvam Year-End Hackathon. All of the app's AI runs on Sarvam.
 
 > "दो रोटी, एक कटोरी दाल और एक गिलास छाछ"
@@ -57,7 +59,7 @@ SARVAM_API_KEY=your_key npm run try    # http://localhost:8090/try
 
 On Windows, put `SARVAM_API_KEY=your_key` in `server/.env` and run `npm run try`. Say a meal, see the calories and hear the coach. Nothing is saved.
 
-**The full app, without an account:** run `npm install` and `npm run build:guest` in `frontend/`, then start `npm run try` again and open http://localhost:8091. It opens with a sample profile and sample days, and keeps what you log in your browser. The AI is the real one.
+**The full app, without an account:** run `npm install` and `npm run build:guest` in `frontend/`, then start `npm run try` again and open http://localhost:8090/app. It opens with a sample profile and sample days, and keeps what you log in your browser. The AI is the real one.
 
 ## Run it
 
@@ -116,4 +118,4 @@ More detail: [server](server/README.md) and [app](frontend/README.md).
 
 - **Your data:** voice recordings and photos sent for reading are not kept on our server. They are sent to Sarvam to be processed.
 - **Accuracy:** nutrition values are estimates, so every meal can be corrected before it is saved. The coach gives food ideas, not medical advice.
-- **Still to do:** a public link to the app itself, app screens in Indian languages, and testing voice on real phones.
+- **Still to do:** app screens in Indian languages, and testing voice on real phones.

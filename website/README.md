@@ -12,4 +12,6 @@ To preview it, open `index.html` in a browser.
 
 ## Hosting
 
-Live on Vercel at https://getfit360-sarvam.vercel.app. To publish a change, run `npx vercel --prod` in this folder.
+Live on Vercel at https://getfit360-sarvam.vercel.app. To publish a change, run `npm run build:guest` in `frontend/`, then
+`npm run build:site` in `server/`, then `npx vercel deploy --prod` in the `site-dist/` folder it makes.
+The Vercel project needs `SARVAM_API_KEY` in its environment.
