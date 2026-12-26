@@ -8,6 +8,6 @@ const KEPT_IN_BROWSER =
 const { status } = spawnSync('npx', ['expo', 'export', '--platform', 'web', '--output-dir', 'dist-guest', '--clear'], {
   stdio: 'inherit',
   shell: true,
-  env: { ...process.env, CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_PUBLIC_API_URL: '/api/v1', EXPO_PUBLIC_MOCK: KEPT_IN_BROWSER, EXPO_PUBLIC_GUEST: '1' },
+  env: { ...process.env, CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_PUBLIC_API_URL: '/api/v1', EXPO_PUBLIC_MOCK: KEPT_IN_BROWSER, EXPO_PUBLIC_GUEST: '1', WEB_BASE_URL: '/app' },
 });
 process.exit(status ?? 1);

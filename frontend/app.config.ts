@@ -12,11 +12,15 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 // restricted to this app). Built into the app, so a new key needs a new build. Without the
 // Android key the app does not show the Google map on Android (it would crash there); without
 // the iOS key, iPhones show Apple's map instead.
+//
+// WEB_BASE_URL: the folder of a site that a web build is served from ("/app"; build-guest.js).
 export default ({ config }: ConfigContext): ExpoConfig => {
   const androidMapsKey = process.env.GOOGLE_MAPS_ANDROID_API_KEY?.trim() || undefined;
   const iosMapsKey = process.env.GOOGLE_MAPS_IOS_API_KEY?.trim() || undefined;
+  const baseUrl = process.env.WEB_BASE_URL?.trim();
   const withMaps: ExpoConfig = {
     ...(config as ExpoConfig),
+    ...(baseUrl && { experiments: { ...config.experiments, baseUrl } }),
     plugins: [...(config.plugins ?? []), ['react-native-maps', { androidGoogleMapsApiKey: androidMapsKey, iosGoogleMapsApiKey: iosMapsKey }]],
     // Read by lib/liveMap.ts: whether this build can show Google's map.
     extra: { ...config.extra, googleMaps: { android: !!androidMapsKey, ios: !!iosMapsKey } },
