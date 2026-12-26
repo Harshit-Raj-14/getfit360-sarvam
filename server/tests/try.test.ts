@@ -21,14 +21,14 @@ function sarvam(other: number | null) {
     if (path === '/speech-to-text') return Response.json({ transcript: 'दो रोटी', language_code: 'hi-IN' });
     if (path === '/v2/systemone') return other === null ? new Response('busy', { status: 503 }) : Response.json({ answers: { kind: { probabilities: { meal: 1 - other, other } } } });
     if (path === '/text-to-speech') return Response.json({ audios: ['bXAz'] });
-    const content = JSON.stringify({ items: [item], notes: '', reply: 'बहुत बढ़िया' });
+    const content = JSON.stringify({ items: [item], notes: '', reply: '240 कैलोरी, बहुत बढ़िया' });
     return Response.json({ model: 'sarvam-105b', choices: [{ message: { content } }] });
   });
 }
 
-const post = async (path: string, body: unknown) => {
+const post = async (path: string, body: unknown, base = '/api/try') => {
   const { port } = server.address() as AddressInfo;
-  const res = await realFetch(`http://127.0.0.1:${port}/api/try/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const res = await realFetch(`http://127.0.0.1:${port}${base}/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   return { status: res.status, body: (await res.json()) as any };
 };
 
@@ -69,7 +69,7 @@ describe('Try it', () => {
   it('answers aloud in the language that was spoken', async () => {
     sarvam(0);
     const { body } = await post('coach', { language: 'hi-IN', foods: ['2 Roti'], caloriesKcal: 240, proteinG: 8 });
-    expect(body.data).toEqual({ text: 'बहुत बढ़िया', audioBase64: 'bXAz', mediaType: 'audio/mpeg' });
+    expect(body.data).toEqual({ text: '240 कैलोरी, बहुत बढ़िया', audioBase64: 'bXAz', mediaType: 'audio/mpeg' });
   });
 
   it('refuses a language Bulbul does not speak, and an empty request', async () => {
@@ -77,6 +77,15 @@ describe('Try it', () => {
     expect((await post('coach', { language: 'fr-FR', foods: ['x'], caloriesKcal: 1, proteinG: 1 })).status).toBe(400);
     expect((await post('meal', {})).status).toBe(400);
     expect(calls).toEqual([]);
+  });
+
+  it('answers the guest app as the full server would: hear, work out, speak', async () => {
+    sarvam(0);
+    const ai = '/api/v1/ai';
+    expect((await post('speech/transcribe', { audioBase64: 'A'.repeat(200), mediaType: 'audio/webm' }, ai)).body.data).toEqual({ text: 'दो रोटी', language: 'hi-IN' });
+    const meal = (await post('analyze', { type: 'text', text: 'दो रोटी', inputMethod: 'voice' }, ai)).body.data;
+    expect(meal).toMatchObject({ kind: 'meal', items: [{ name: 'Roti', caloriesKcal: 240 }] });
+    expect((await post('speech/coach', { language: 'hi-IN', items: meal.items }, ai)).body.data.audioBase64).toBe('bXAz');
   });
 
   it('never points at a real database', () => {
