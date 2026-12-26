@@ -17,3 +17,6 @@ dist/
 
 # Vercel project link
 .vercel/
+
+# The built site, as it is published
+/site-dist/
