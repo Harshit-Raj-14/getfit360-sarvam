@@ -10,7 +10,8 @@ import { ApiError } from '@/api/errors';
 import { homeStillGood, trackHome } from '@/api/home';
 import type { AuthPayload, AuthUser, Home, Me, OtpSent, OtpTarget, Profile } from '@/api/types';
 import { keepHome } from '@/hooks/queries';
-import { anyMocked, isMocked } from '@/lib/config';
+import { startGuest } from '@/auth/guest';
+import { anyMocked, isGuest, isMocked } from '@/lib/config';
 import { today } from '@/lib/dates';
 import { signOutOfGoogle } from '@/lib/google';
 import { clearAutoScan } from '@/lib/autoScan';
@@ -165,7 +166,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     (async () => {
       try {
-        if (!(await loadTokens())) return;
+        if (!(await loadTokens())) {
+          if (!isGuest) return;
+          await startGuest();
+        }
 
         // Open straight away as the user last signed in on this phone, then catch up with
         // the server. Only the server rejecting the session itself signs the user out (the

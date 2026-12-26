@@ -52,6 +52,8 @@ const mocked = new Set<Feature>(
 export const isMocked = (feature: Feature) => mocked.has(feature);
 export const anyMocked = mocked.size > 0;
 export const allMocked = mocked.size === FEATURES.length;
+/** The web version anyone can try without an account (build-guest.js). */
+export const isGuest = process.env.EXPO_PUBLIC_GUEST === '1';
 
 // First path segment → feature. As the server ships a router, drop its name from EXPO_PUBLIC_MOCK.
 const PATH_FEATURE: Record<string, Feature> = {

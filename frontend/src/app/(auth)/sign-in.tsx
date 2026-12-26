@@ -226,7 +226,7 @@ export default function SignIn() {
             {(isMocked('auth') || channels.length === 0) && (
               <T v="caption" color="textFaint" center>
                 {isMocked('auth')
-                  ? `Demo mode: nothing leaves this device${channels.length ? ', and the code is 1234' : ''}.`
+                  ? `Demo mode: ${isMocked('ai') ? 'nothing leaves this device' : 'what you log stays on this device; only what the AI reads is sent'}${channels.length ? ', and the code is 1234' : ''}.`
                   : 'No password needed. New here? Signing in creates your account.'}
               </T>
             )}
