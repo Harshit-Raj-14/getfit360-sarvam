@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Try GetFit 360: say what you ate</title>
+  <meta name="description" content="Say what you ate in any of 11 languages. See the calories and hear your food coach answer. No account needed." />
+  <meta name="theme-color" content="#0B0B0F" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="try.css" />
+</head>
+<body class="try">
+  <header class="try-head">
+    <a href="/" class="brand" aria-label="GetFit 360 home">
+      <img src="assets/logo.svg" alt="" width="36" height="36" />
+      <span>GetFit<b>360</b></span>
+    </a>
+  </header>
+
+  <main>
+    <h1>What did you eat?</h1>
+    <p class="lead">Say it in your own language. Your coach answers aloud.</p>
+
+    <button class="mic" id="mic" type="button" aria-describedby="hint">
+      <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="i-mic"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></g>
+        <rect class="i-stop" x="7" y="7" width="10" height="10" rx="2" fill="currentColor" />
+      </svg>
+      <span class="sr" id="mic-label">Start speaking</span>
+    </button>
+    <p class="hint" id="hint" role="status">Tap and speak</p>
+    <p class="langs">Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu or English</p>
+
+    <form id="form" class="type">
+      <label class="sr" for="text">Or type your meal</label>
+      <input id="text" type="text" maxlength="300" autocomplete="off" placeholder="Or type: 2 roti and a bowl of dal" />
+      <button type="submit">Go</button>
+    </form>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <section id="result" hidden aria-live="polite">
+      <blockquote id="heard"></blockquote>
+      <ul id="items" class="items"></ul>
+      <p class="total"><span>Total</span> <b id="total"></b></p>
+      <div class="coach" id="coach">
+        <button type="button" id="replay" aria-label="Hear the coach again" disabled>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>
+        </button>
+        <p id="reply">Your coach is thinking…</p>
+      </div>
+    </section>
+
+    <p class="small">Calories are estimates, not medical advice. Your recording is sent to Sarvam to be read and is not saved by us. <a href="/privacy">Privacy</a></p>
+    <p class="small">Runs on Sarvam: Saaras listens, Prism checks it is a meal, Sarvam 105B works out the food, Bulbul speaks.</p>
+  </main>
+  <script src="try.js" defer></script>
+</body>
+</html>
