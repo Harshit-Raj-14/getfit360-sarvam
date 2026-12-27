@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
 import { runAi } from '../ai/router';
-import { cleanItems, mealImageRequest, mealRecommendationsRequest, mealTextRequest, photoKind, spokenCoachRequest } from '../ai/tasks';
+import { cleanItems, mealImageRequest, mealItems, mealRecommendationsRequest, mealTextRequest, photoKind, spokenCoachRequest } from '../ai/tasks';
 import { AppError } from '../lib/errors';
 import { parse } from '../lib/validation';
 import { AUDIO_TYPES, type AudioType, speak, SPOKEN_LANGUAGES, spokenLanguageCodes, transcribe } from '../speech/sarvamSpeech';
@@ -62,13 +62,15 @@ router.post('/analyze', async (req, res) => {
   const answer = { analysisId: randomUUID(), provider: 'sarvam' };
   if (input.type === 'text') {
     const { data } = await runAi('text', mealTextRequest(input.text, context), [sarvam()]);
-    res.json({ data: { ...answer, kind: 'meal', items: cleanItems(data.items), notes: data.notes } });
+    res.json({ data: { ...answer, kind: 'meal', items: mealItems(data.items, { text: input.text }), notes: data.notes } });
     return;
   }
   const base64 = input.imageBase64.replace(/^data:[^;]+;base64,/, '');
   if (!/^[A-Za-z0-9+/]+=*$/.test(base64)) throw new AppError(400, 'VALIDATION_ERROR', 'The photo could not be read');
-  const { data } = await runAi('image', mealImageRequest({ base64, mediaType: input.mediaType }, { ...context, hint: input.hint }), [sarvam()]);
-  res.json({ data: { ...answer, kind: photoKind(data.kind), items: cleanItems(data.items), notes: data.notes } });
+  const { data, printed } = await runAi('image', mealImageRequest({ base64, mediaType: input.mediaType }, { ...context, hint: input.hint }), [sarvam()]);
+  const kind = photoKind(data.kind);
+  const items = kind === 'menu' ? cleanItems(data.items) : mealItems(data.items, { text: input.hint, printed });
+  res.json({ data: { ...answer, kind, items, notes: data.notes } });
 });
 
 router.post('/recommendations/meals', async (req, res) => {

@@ -4,6 +4,7 @@ import {
   cleanItems,
   foodEstimateRequest,
   mealImageRequest,
+  mealItems,
   mealRecommendationsRequest,
   mealTextRequest,
   type PhotoKind,
@@ -250,7 +251,7 @@ export async function analyzeMeal(userId: string, input: AnalyzeInput) {
       { inputType: 'text_input', inputMethod: input.inputMethod, inputText: input.text },
       'text',
       mealTextRequest(input.text, shared),
-      data => ({ kind: 'meal' as PhotoKind, items: cleanItems(data.items), notes: data.notes }),
+      data => ({ kind: 'meal' as PhotoKind, items: mealItems(data.items, { text: input.text }), notes: data.notes }),
       asked,
     );
     return { analysisId, provider, ...result };
@@ -266,7 +267,11 @@ export async function analyzeMeal(userId: string, input: AnalyzeInput) {
     'image',
     mealImageRequest({ base64, mediaType: input.mediaType }, { ...shared, hint: input.hint }),
     // For a menu the items are the dishes on it: the app lets the user pick what they had.
-    data => ({ kind: photoKind(data.kind), items: cleanItems(data.items), notes: data.notes }),
+    (data, { printed }) => ({
+      kind: photoKind(data.kind),
+      items: photoKind(data.kind) === 'menu' ? cleanItems(data.items) : mealItems(data.items, { text: input.hint, printed }),
+      notes: data.notes,
+    }),
     asked,
   );
   return { analysisId, provider, ...result };

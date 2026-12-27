@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { describesMeal } from '../ai/prism';
 import { runAi } from '../ai/router';
-import { cleanItems, mealTextRequest, spokenCoachRequest } from '../ai/tasks';
+import { mealItems, mealTextRequest, spokenCoachRequest } from '../ai/tasks';
 import { AppError } from '../lib/errors';
 import { parse } from '../lib/validation';
 import { AUDIO_TYPES, type AudioType, speak, SPOKEN_LANGUAGES, spokenLanguageCodes, transcribe } from '../speech/sarvamSpeech';
@@ -36,7 +36,7 @@ router.post('/meal', async (req, res) => {
     throw new AppError(422, 'NOT_A_MEAL', 'That did not sound like a meal. Try "two rotis and a bowl of dal"', { heard: heard.text });
   }
   const { data } = await runAi('text', mealTextRequest(heard.text, {}), [provider]);
-  const items = cleanItems(data.items).map(({ name, quantity, unit, caloriesKcal, proteinG }) => ({ name, quantity, unit, caloriesKcal, proteinG }));
+  const items = mealItems(data.items, { text: heard.text }).map(({ name, quantity, unit, caloriesKcal, proteinG }) => ({ name, quantity, unit, caloriesKcal, proteinG }));
   if (items.length === 0) throw new AppError(422, 'NOT_A_MEAL', 'No food found in that. Please try again', { heard: heard.text });
   res.json({ data: { ...heard, items } });
 });

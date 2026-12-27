@@ -21,7 +21,7 @@ function sarvam(other: number | null) {
     if (path === '/speech-to-text') return Response.json({ transcript: 'दो रोटी', language_code: 'hi-IN' });
     if (path === '/v2/systemone') return other === null ? new Response('busy', { status: 503 }) : Response.json({ answers: { kind: { probabilities: { meal: 1 - other, other } } } });
     if (path === '/text-to-speech') return Response.json({ audios: ['bXAz'] });
-    const content = JSON.stringify({ items: [item], notes: '', reply: '240 कैलोरी, बहुत बढ़िया' });
+    const content = JSON.stringify({ items: [item], notes: '', reply: '220 कैलोरी, बहुत बढ़िया' });
     return Response.json({ model: 'sarvam-105b', choices: [{ message: { content } }] });
   });
 }
@@ -48,7 +48,7 @@ describe('Try it', () => {
     sarvam(0.02);
     const { status, body } = await post('meal', { audioBase64: 'A'.repeat(200), mediaType: 'audio/webm' });
     expect(status).toBe(200);
-    expect(body.data).toEqual({ text: 'दो रोटी', language: 'hi-IN', items: [{ name: 'Roti', quantity: 2, unit: 'piece', caloriesKcal: 240, proteinG: 8 }] });
+    expect(body.data).toEqual({ text: 'दो रोटी', language: 'hi-IN', items: [{ name: 'Roti', quantity: 2, unit: 'piece', caloriesKcal: 220, proteinG: 7 }] });
     expect(calls).toEqual(['/speech-to-text', '/v2/systemone', '/v2/chat/completions']);
   });
 
@@ -68,8 +68,8 @@ describe('Try it', () => {
 
   it('answers aloud in the language that was spoken', async () => {
     sarvam(0);
-    const { body } = await post('coach', { language: 'hi-IN', foods: ['2 Roti'], caloriesKcal: 240, proteinG: 8 });
-    expect(body.data).toEqual({ text: '240 कैलोरी, बहुत बढ़िया', audioBase64: 'bXAz', mediaType: 'audio/mpeg' });
+    const { body } = await post('coach', { language: 'hi-IN', foods: ['2 Roti'], caloriesKcal: 220, proteinG: 7 });
+    expect(body.data).toEqual({ text: '220 कैलोरी, बहुत बढ़िया', audioBase64: 'bXAz', mediaType: 'audio/mpeg' });
   });
 
   it('refuses a language Bulbul does not speak, and an empty request', async () => {
@@ -84,7 +84,7 @@ describe('Try it', () => {
     const ai = '/api/v1/ai';
     expect((await post('speech/transcribe', { audioBase64: 'A'.repeat(200), mediaType: 'audio/webm' }, ai)).body.data).toEqual({ text: 'दो रोटी', language: 'hi-IN' });
     const meal = (await post('analyze', { type: 'text', text: 'दो रोटी', inputMethod: 'voice' }, ai)).body.data;
-    expect(meal).toMatchObject({ kind: 'meal', items: [{ name: 'Roti', caloriesKcal: 240 }] });
+    expect(meal).toMatchObject({ kind: 'meal', items: [{ name: 'Roti', caloriesKcal: 220 }] });
     expect((await post('speech/coach', { language: 'hi-IN', items: meal.items }, ai)).body.data.audioBase64).toBe('bXAz');
   });
 
