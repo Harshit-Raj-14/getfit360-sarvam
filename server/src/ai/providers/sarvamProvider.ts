@@ -70,7 +70,7 @@ You cannot see the photo yourself. A vision model looked at it and reported this
 ${JSON.stringify(seen)}
 Use its kind. Return exactly one item for each food it lists, no others. Keep its quantities unless they make no sense. Use printedNutrition where it is given and estimate the rest.`,
       });
-      return { ...result, model: `sarvam-vision-v1 + ${result.model}` };
+      return { ...result, model: `sarvam-vision-v1 + ${result.model}`, printed: seen.foods.some(f => /\d/.test(f.printedNutrition ?? '')) };
     },
   };
 }

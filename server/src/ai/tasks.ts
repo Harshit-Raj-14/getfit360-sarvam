@@ -3,6 +3,7 @@
 
 import { z } from 'zod';
 import { DIET_TIE_BREAK, FOOD_ESTIMATE, MEAL_ANALYST, MEAL_COACH, MEAL_PHOTO_TASK, MEAL_TEXT_TASK, SPOKEN_COACH } from './prompts';
+import { withKnownNumbers } from './knownFoods';
 import { AiImage, AiJsonRequest } from './types';
 import {
   ALLERGEN_WORDS,
@@ -271,6 +272,18 @@ export function cleanItems(items: AiItem[]) {
       allergens: onlyKnown(ALLERGENS, i.allergens),
       concerns: onlyKnown(CONCERNS, i.concerns),
     }));
+}
+
+/** Calories the user gave themselves ("a bar, 210 kcal", "200 कैलोरी"): those are kept. */
+const GIVES_CALORIES = /k?cal\b|calorie|कैलोरी|ক্যালোরি|કેલરી|ಕ್ಯಾಲೊರಿ|കലോറി|କ୍ୟାଲୋରୀ|ਕੈਲੋਰੀ|கலோரி|కేలరీ/i;
+
+/**
+ * The foods of a meal, with the same numbers each time for the everyday ones (ai/knownFoods).
+ * Numbers that were given are left alone: by the user in their words, or printed on a pack or menu.
+ */
+export function mealItems(items: AiItem[], from: { text?: string | null; printed?: boolean }) {
+  const clean = cleanItems(items);
+  return from.printed || GIVES_CALORIES.test(from.text ?? '') ? clean : clean.map(withKnownNumbers);
 }
 
 const unit = (n: number) => Math.min(Math.max(Number.isFinite(n) ? n : 0, 0), 1);

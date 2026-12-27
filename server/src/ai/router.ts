@@ -42,6 +42,7 @@ export async function runAi<T>(
             provider: provider.name,
             model: result.model,
             usage: result.usage,
+            printed: result.printed,
             latencyMs: Date.now() - started,
           };
         }

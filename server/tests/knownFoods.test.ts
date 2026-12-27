@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest';
+import { withKnownNumbers } from '../src/ai/knownFoods';
+import { type AiItem, mealItems } from '../src/ai/tasks';
+
+const ai = (name: string, quantity: number, unit: string, grams = 0): AiItem => ({
+  name, quantity, unit, grams, caloriesKcal: 999, proteinG: 1, carbsG: 1, fatG: 1, sugarG: 1, fiberG: 1, sodiumMg: 1,
+  confidence: 0.9, dietType: 'veg', dietConfidence: 0.9, allergens: ['milk'], concerns: [],
+});
+const kcal = (name: string, quantity: number, unit: string, grams?: number) => mealItems([ai(name, quantity, unit, grams)], {})[0].caloriesKcal;
+
+describe('numbers of everyday foods', () => {
+  it('come from the list, for the amount that was eaten', () => {
+    expect(kcal('roti', 2, 'piece')).toBe(220);
+    expect(kcal('Idlis', 2, 'pieces')).toBe(116);
+    expect(kcal('Steamed Rice', 1, 'bowl')).toBe(195);
+    expect(kcal('rice', 300, 'g')).toBe(390);
+    expect(kcal('chai', 1, 'cup')).toBe(75);
+    expect(kcal('milk', 0.5, 'glass')).toBe(75);
+    expect(kcal('chai (without sugar)', 1, 'cup')).toBe(35);
+  });
+
+  it('are the same however a bowl is called, and more for a plate', () => {
+    expect(['bowl', 'katori', 'cup'].map(unit => kcal('dal', 1, unit))).toEqual([180, 180, 180]);
+    expect(kcal('dal', 1, 'plate')).toBe(270);
+    expect(kcal('chicken biryani', 1, 'bowl')).toBe(320);
+  });
+
+  it('go by weight when the words do not say how much', () => {
+    expect(kcal('rajma', 1, 'small bowl', 100)).toBe(120);
+    expect(kcal('rajma', 1, 'small bowl')).toBe(999);
+  });
+
+  it('stay as the AI gave them for any other food, however alike its name', () => {
+    for (const name of ['butter roti', 'brown rice', 'biryani', 'chole bhature', 'omelette', 'रोटी']) expect(kcal(name, 1, 'piece', 100)).toBe(999);
+  });
+
+  it('stay as they were when they were given by the user, or printed', () => {
+    const roti = [ai('roti', 1, 'piece')];
+    expect(mealItems(roti, { text: '1 roti of 150 calories' })[0].caloriesKcal).toBe(999);
+    expect(mealItems(roti, { text: 'एक रोटी, 150 कैलोरी' })[0].caloriesKcal).toBe(999);
+    expect(mealItems(roti, { printed: true })[0].caloriesKcal).toBe(999);
+  });
+
+  it('change nothing else about the item', () => {
+    const [item] = mealItems([ai('dal', 1, 'bowl')], {});
+    expect(item).toMatchObject({ name: 'dal', quantity: 1, unit: 'bowl', grams: 200, proteinG: 9, allergens: ['milk'], dietType: 'veg' });
+    expect(withKnownNumbers(item)).toEqual(item);
+  });
+});

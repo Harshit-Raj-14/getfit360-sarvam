@@ -32,6 +32,8 @@ export interface AiJsonResult {
   data: unknown;
   model: string;
   usage: AiUsage;
+  /** True when nutrition was printed in the photo, on a pack or a menu. */
+  printed?: boolean;
 }
 
 export interface AiProvider {
@@ -47,5 +49,6 @@ export interface AiOutcome<T> {
   provider: string;
   model: string;
   usage: AiUsage;
+  printed?: boolean;
   latencyMs: number;
 }
