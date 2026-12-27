@@ -1,8 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, Animated, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { tap } from '@/components/Button';
 import { T } from '@/components/T';
+import { InlineError } from '@/components/ui';
+import { dictateMessage } from '@/hooks/queries';
+import { useSpeech } from '@/hooks/useSpeech';
+import { useTranslate } from '@/i18n';
 import { font, radius, useTheme } from '@/theme';
 
 /** The server takes messages up to this long. */
@@ -37,6 +41,13 @@ export function Composer({ onSend, suggestions, startWith, replyingTo, onCancelR
   const [text, setText] = useState(startWith ?? '');
   const input = useRef<TextInput>(null);
   const body = text.trim();
+  const tr = useTranslate();
+
+  // Speaking instead of typing. The words land in the box, to read and change: nothing is sent by itself.
+  const speech = useSpeech(words => setText(before => [before.trim(), words].filter(Boolean).join(' ').slice(0, MAX_MESSAGE)), {
+    write: dictateMessage,
+    hint: 'Tap the microphone, say your message, then tap again.',
+  });
   const ready = body.length > 0;
 
   // Choosing a message to answer is the start of writing the answer.
@@ -99,6 +110,12 @@ export function Composer({ onSend, suggestions, startWith, replyingTo, onCancelR
         </ScrollView>
       )}
 
+      {!!speech.error && (
+        <View style={styles.error}>
+          <InlineError error={speech.error} />
+        </View>
+      )}
+
       <View style={styles.row}>
         {onAttach && (
           <Pressable
@@ -118,7 +135,7 @@ export function Composer({ onSend, suggestions, startWith, replyingTo, onCancelR
           <TextInput
             ref={input}
             accessibilityLabel="Write a message"
-            placeholder="Message"
+            placeholder={speech.listening ? tr('Listening…') : tr('Message')}
             placeholderTextColor={c.textFaint}
             value={text}
             onChangeText={setText}
@@ -130,6 +147,23 @@ export function Composer({ onSend, suggestions, startWith, replyingTo, onCancelR
             style={[font, styles.input, { color: c.text }, Platform.OS === 'web' && ({ outlineStyle: 'none' } as object)]}
           />
         </View>
+        {speech.supported && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={speech.listening ? 'Stop listening' : 'Speak your message'}
+            accessibilityState={{ busy: speech.working }}
+            disabled={speech.working}
+            hitSlop={6}
+            onPress={() => {
+              tap();
+              if (speech.listening) void speech.stop();
+              else void speech.start();
+            }}
+            style={({ pressed }) => [styles.send, { backgroundColor: speech.listening ? c.danger : c.brandSoft }, pressed && { opacity: 0.7 }]}
+          >
+            {speech.working ? <ActivityIndicator size="small" color={c.brand} /> : <Ionicons name={speech.listening ? 'stop' : 'mic'} size={20} color={speech.listening ? '#fff' : c.brand} />}
+          </Pressable>
+        )}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Send message"
@@ -187,6 +221,7 @@ const styles = StyleSheet.create({
   },
   send: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   sendLit: { borderRadius: 23 },
+  error: { paddingHorizontal: 12, width: '100%', maxWidth: 560, alignSelf: 'center' },
   // The paper plane leans right; this puts it back in the middle of the circle.
   sendIcon: { marginLeft: 3 },
   count: { textAlign: 'right', paddingHorizontal: 20, width: '100%', maxWidth: 560, alignSelf: 'center' },

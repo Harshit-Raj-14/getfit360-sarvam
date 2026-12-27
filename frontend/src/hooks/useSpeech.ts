@@ -20,7 +20,17 @@ const supported = Platform.OS !== 'web' || (typeof navigator !== 'undefined' && 
 /** Sounds play as before once the microphone is off (see lib/sounds.ts). */
 const microphoneOff = () => setAudioModeAsync({ allowsRecording: false, playsInSilentMode: false, interruptionMode: 'mixWithOthers' }).catch(() => {});
 
-export function useSpeech(onText: (text: string, language: string | null) => void) {
+interface Options {
+  /** Turns the recording into words: as they were said, unless told otherwise. */
+  write?: typeof transcribeSpeech;
+  /** Shown when the microphone was only touched. */
+  hint?: string;
+}
+
+export function useSpeech(
+  onText: (text: string, language: string | null) => void,
+  { write = transcribeSpeech, hint = 'Tap the microphone, say what you ate, then tap again.' }: Options = {},
+) {
   const recorder = useAudioRecorder(RECORDING);
   const [listening, setListening] = useState(false);
   const [working, setWorking] = useState(false);
@@ -43,13 +53,13 @@ export function useSpeech(onText: (text: string, language: string | null) => voi
     try {
       await recorder.stop();
       await microphoneOff();
-      if (lasted < MIN_MS || !recorder.uri) return setError('Tap the microphone, say what you ate, then tap again.');
+      if (lasted < MIN_MS || !recorder.uri) return setError(hint);
       let mediaType = 'audio/mp4';
       if (Platform.OS === 'web') {
         const type = (await (await fetch(recorder.uri)).blob()).type.split(';')[0];
         mediaType = TYPES.includes(type) ? type : 'audio/webm';
       }
-      const { text, language } = await transcribeSpeech({ audioBase64: await fileAsBase64(recorder.uri), mediaType });
+      const { text, language } = await write({ audioBase64: await fileAsBase64(recorder.uri), mediaType });
       if (!text) return setError("Couldn't hear that. Please try again.");
       handler.current(text, language);
     } catch (err) {
@@ -57,13 +67,13 @@ export function useSpeech(onText: (text: string, language: string | null) => voi
     } finally {
       setWorking(false);
     }
-  }, [recorder]);
+  }, [recorder, write, hint]);
 
   const start = useCallback(async () => {
     setError(null);
     try {
       const permission = await requestRecordingPermissionsAsync();
-      if (!permission.granted) return setError('Allow microphone access in Settings to log a meal by voice.');
+      if (!permission.granted) return setError('Allow microphone access in Settings to use your voice.');
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true, interruptionMode: 'doNotMix' });
       await recorder.prepareToRecordAsync();
       recorder.record();

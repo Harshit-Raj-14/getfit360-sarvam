@@ -3,8 +3,10 @@
 // feature to the real server needs no screen changes. State is kept on the device.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { ChatMessage } from '../dietitianTypes';
 import { ApiError } from '../errors';
 import type {
+  Person,
   AuthPayload,
   AuthUser,
   CommunityFeed,
@@ -49,7 +51,7 @@ import type {
   WaterDay,
   WeightLog,
 } from '../types';
-import { isMocked } from '@/lib/config';
+import { isGuest, isMocked } from '@/lib/config';
 import { addDays, ageOn, fromYmd, today } from '@/lib/dates';
 import { calculateTargets, scaleItem, sumNutrients, ZERO } from '@/lib/nutrition';
 import { healthRating } from '@/lib/rating';
@@ -84,6 +86,8 @@ interface Db {
   water: WaterDay['logs'];
   exercise: ExerciseLog[];
   posts: CommunityPost[];
+  /** What was written to the sample dietitian. */
+  chat?: ChatMessage[];
   /** Posts this user has flagged; they stop showing. */
   hiddenPosts: string[];
   /** Comments by post id. */
@@ -809,6 +813,7 @@ on('POST', '/uploads/meal-photo', () => ({ uploadUrl: 'mock://upload', path: `mo
 on('GET', '/ai/status', () => ({ available: true }));
 // The demo cannot hear: whatever was said becomes the same meal. It has no spoken answer.
 on('POST', '/ai/speech/transcribe', () => ({ text: '2 rotis, dal and a bowl of rice', language: 'en-IN' }));
+on('POST', '/ai/speech/dictate', () => ({ text: 'Can I have 2 rotis instead of rice at night?', language: 'en-IN' }));
 on('POST', '/ai/analyze', async ({ body }) => {
   await wait(1100);
   const items = body.type === 'image' ? sampleImageItems() : parseMealText(String(body.text ?? ''));
@@ -1329,15 +1334,42 @@ for (const [method, like] of [['PUT', true], ['DELETE', false]] as const) {
 }
 on('GET', '/shares/summary', () => ({ unseen: 0, requests: 0 }));
 on('GET', '/shares/people', () => ({ people: [], auto: [] }));
-// The demo has no dietitians and nobody to write to.
-on('GET', '/dietitian/me', () => ({ isDietitian: false, dietitians: [] }));
+// The demo has no dietitians. The guest version has a made-up one, who says so, to try writing
+// to: what is sent stays in the browser and nobody answers.
+const SAMPLE_DIETITIAN: Person = { id: 'sample-dietitian', username: 'sample_dietitian', name: 'Sample dietitian' };
+const sampleChat = (d: Db): ChatMessage[] => {
+  const at = `${addDays(today(), -1)}T10:00:00.000Z`;
+  const hello: ChatMessage = {
+    id: 'sample-hello', senderId: SAMPLE_DIETITIAN.id, isMine: false, reaction: null, createdAt: at, deliveredAt: at, readAt: at,
+    body: 'This is a sample chat, so nobody will answer. Tap the microphone and speak in your own language: your message is written out for you, without the pauses, to check and send.',
+  };
+  return [hello, ...(d.chat ?? [])];
+};
+const findMessage = (d: Db, id: string) => {
+  const message = sampleChat(d).find(m => m.id === id);
+  if (!message) throw new ApiError(404, 'NOT_FOUND', 'Message not found');
+  return message;
+};
+on('GET', '/dietitian/me', () => ({ isDietitian: false, dietitians: isGuest ? [{ user: SAMPLE_DIETITIAN, since: `${addDays(today(), -7)}T10:00:00.000Z` }] : [] }));
+on('GET', '/chat/:id/messages', ({ d }) => ({ user: SAMPLE_DIETITIAN, messages: sampleChat(d), hasMore: false }));
+on('POST', '/chat/:id/messages', ({ d, body }) => {
+  const to = body.replyToId ? findMessage(d, String(body.replyToId)) : null;
+  const message: ChatMessage = {
+    id: uid(), senderId: d.user?.id ?? 'me', isMine: true, body: String(body.body), reaction: null,
+    replyTo: to && { id: to.id, isMine: to.isMine, body: to.body.slice(0, 120) },
+    createdAt: new Date().toISOString(), deliveredAt: null, readAt: null,
+  };
+  d.chat = [...(d.chat ?? []), message];
+  return message;
+});
+on('PUT', '/chat/messages/:id/reaction', ({ d, params, body }) => ({ ...findMessage(d, params[0]), reaction: String(body.emoji ?? '') || null }));
 for (const [method, pattern] of [['GET', '/referrals/codes/:id'], ['POST', '/referrals/redeem']] as const) {
   on(method, pattern, () => {
     throw new ApiError(404, 'CODE_NOT_FOUND', 'The demo has no dietitians, so no code works here.');
   });
 }
 on('GET', '/chat/unread', () => ({ unread: 0 }));
-on('GET', '/chat/threads', () => []);
+on('GET', '/chat/threads', ({ d }) => (isGuest ? [{ user: SAMPLE_DIETITIAN, role: 'dietitian', lastMessage: sampleChat(d).at(-1), unread: 0 }] : []));
 on('POST', '/shares', () => {
   throw new ApiError(404, 'USER_NOT_FOUND', 'No one has that username. The demo has no other people to share with.');
 });

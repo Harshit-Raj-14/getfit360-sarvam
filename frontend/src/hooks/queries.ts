@@ -417,6 +417,10 @@ const SPEECH_TIMEOUT_MS = 30_000;
 export const transcribeSpeech = (recording: { audioBase64: string; mediaType: string }) =>
   api.post<Transcript>('/ai/speech/transcribe', recording, { noQueue: true, timeoutMs: SPEECH_TIMEOUT_MS });
 
+/** A spoken message as it would have been typed, without the pauses and false starts. */
+export const dictateMessage: typeof transcribeSpeech = recording =>
+  api.post<Transcript>('/ai/speech/dictate', recording, { noQueue: true, timeoutMs: SPEECH_TIMEOUT_MS });
+
 /** The coach's spoken answer to a meal that is not saved yet. */
 export const coachOnMeal = (meal: { items: MealItem[]; language: string; logDate: string }) =>
   api.post<CoachAnswer>(

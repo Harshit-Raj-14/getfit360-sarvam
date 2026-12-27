@@ -57,7 +57,7 @@ export function privacyPolicy(): PrivacyPolicy {
           'What you log: meals and foods, water, weight, goals, meal plans, and the activities and calories you add.',
           'Steps, if you turn on step counting: your daily step count, read from the motion sensor on iPhone, and on Android from the record Google Play services keeps on your phone of its own step sensor (or, where that is not available, from Health Connect). On Android that record starts when you turn step counting on, stays on your phone, and is read by the app when you open it. We read steps only. We do not read any other health data and we do not write to Health Connect.',
           'Location, if you track a run: your location while a run is being tracked, to draw its route and measure distance, time and pace. Location is not collected at any other time.',
-          'Meal photos and voice: a photo you take of a meal or a menu is sent to be read once and is not kept on our servers. What you say when logging by voice is recorded and sent to be turned into text; the recording is not kept on our servers.',
+          'Meal photos and voice: a photo you take of a meal or a menu is sent to be read once and is not kept on our servers. What you say when logging by voice, or when speaking a message to your dietitian, is recorded and sent to be turned into text; the recording is not kept on our servers.',
           'Device details: a notification token, if you allow notifications, and basic technical logs (time, address, errors) that keep the service running and secure.',
         ],
       },
