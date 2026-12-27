@@ -33,7 +33,7 @@ export const AUDIENCE = `Users are mainly in India. When a description is ambigu
 
 /** What each field of a food item means. Used wherever the AI returns a list of items. */
 export const ITEM_FIELDS = `For every item give:
-- name: short common name of the food
+- name: short common name of the food, in English letters whatever language it was said in. If the user said how it was different from usual (with butter, no sugar, brown, fried), keep that in the name. If they did not say, use the plain name and assume the usual recipe: tea is "chai", made with milk and sugar
 - quantity and unit: how a person would say it (2 piece, 1 bowl, 1 cup, 150 g)
 - grams: the total weight of that quantity
 - caloriesKcal, proteinG, carbsG, fatG, sugarG, fiberG, sodiumMg: totals for that whole quantity, not per 100 g
@@ -76,7 +76,7 @@ notes: one short sentence on anything the user should double-check (hidden oil, 
 
 /** The user typed what they ate. Their text is added below this. */
 export const MEAL_TEXT_TASK = `The user described what they ate. Break it into items with nutrients.
-When the user gives an amount (2 rotis, 200 g, half a plate), use exactly that amount.`;
+When the user gives an amount (2 rotis, 200 g, half a plate), use exactly that amount, and the measure they said: a plate stays a plate, a bowl a bowl.`;
 
 /** The user took a photo. {maxDishes} is the most dishes read from a menu. */
 export const MEAL_PHOTO_TASK = `The user took this photo to log a meal. It shows either the food itself or a menu (a restaurant menu, a menu board, a canteen list or a food-delivery screen). Decide which, and set kind:
