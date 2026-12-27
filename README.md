@@ -25,6 +25,8 @@ Logging food is the habit people drop first. Most apps expect you to type in Eng
 | **Bulbul** (`bulbul:v4-flash`) | Speaks the coach's reply | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts) |
 | **Sarvam Prism** (`sarvam-prism`) | On the "Try it" page, decides whether someone described a meal before Sarvam 105B is used | [`prism.ts`](server/src/ai/prism.ts) |
 | **Document AI** (Extract, `sarvam-vision-v1`) | Names the foods in a meal photo, or the dishes on a menu | [`sarvamVision.ts`](server/src/ai/providers/sarvamVision.ts) |
+| **Mayura** (`mayura:v1`) | Translated the app's main screens into 10 Indian languages. The translations ship with the app, so changing language is instant and works offline | [`translate.mjs`](frontend/src/i18n/translate.mjs) |
+| **Dictate** (`/v2/dictate`) | Turns a spoken message to your dietitian into clean text to check and send | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts) |
 
 ```mermaid
 flowchart LR
@@ -35,7 +37,7 @@ flowchart LR
   R -- spoken meals --> C[Sarvam 105B writes the reply] --> B[Bulbul speaks it]
 ```
 
-**Languages for voice:** Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and English. The app's screens are in English for now.
+**Languages for voice:** Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and English. The main screens can be shown in the same languages (Profile → Language); the rest of the app is in English for now.
 
 ### What we learned
 
@@ -43,6 +45,8 @@ flowchart LR
 - **A document model can read a thali.** Document AI is made for documents, but asking Extract for "foods" worked on 5 of the 6 meal photos we tried. It called mango with flattened rice "khichdi".
 
 - **Check the numbers a model says.** The coach once said 276 aloud for a meal of 376 calories. It now writes digits, and a reply with a wrong number is asked for again: 33 of 33 were right in 11 languages.
+- **Let the model name the food, not invent its numbers.** Sarvam 105B named the same foods every time, but 2 idli and sambar came to anything from 190 to 270 calories. Everyday foods now take their numbers from [one list](server/src/db/seed/systemFoods.ts), and the same words give the same answer.
+- **Give a translator the whole thought.** Mayura turned the label "Fat" into obesity, and "with tips" into money for a waiter. We send it "Dietary fat" and "with some advice" instead ([`words.json`](frontend/src/i18n/words.json)). Sarvam 105B then looked for mistakes, and found a Bengali "add to lunch" that said "lung". Fixes are in [`corrections.json`](frontend/src/i18n/corrections.json).
 - **Prism is a good doorkeeper.** It sorted 18 of 18 test phrases into meal or not a meal, in 7 languages. We turn someone away only when it is at least 80% sure.
 
 These were small checks, not a benchmark.
@@ -59,7 +63,7 @@ SARVAM_API_KEY=your_key npm run try    # http://localhost:8090/try
 
 On Windows, put `SARVAM_API_KEY=your_key` in `server/.env` and run `npm run try`. Say a meal, see the calories and hear the coach. Nothing is saved.
 
-**The full app, without an account:** run `npm install` and `npm run build:guest` in `frontend/`, then start `npm run try` again and open http://localhost:8090/app. It opens with a sample profile and sample days, and keeps what you log in your browser. The AI is the real one.
+**The full app, without an account:** run `npm install` and `npm run build:guest` in `frontend/`, then start `npm run try` again and open http://localhost:8090/app. It opens with a sample profile and sample days, and keeps what you log in your browser. The AI is the real one. The dietitian in its chat is a sample, to try dictating a message to.
 
 ## Run it
 
@@ -118,4 +122,4 @@ More detail: [server](server/README.md) and [app](frontend/README.md).
 
 - **Your data:** voice recordings and photos sent for reading are not kept on our server. They are sent to Sarvam to be processed.
 - **Accuracy:** nutrition values are estimates, so every meal can be corrected before it is saved. The coach gives food ideas, not medical advice.
-- **Still to do:** app screens in Indian languages, and testing voice on real phones.
+- **Still to do:** the remaining screens in Indian languages, a check of the translations by native speakers, and testing voice on real phones.
