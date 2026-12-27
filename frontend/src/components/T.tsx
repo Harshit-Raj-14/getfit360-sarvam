@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, type TextProps, type TextStyle } from 'react-native';
+import { type Language, translate, useLanguage } from '@/i18n';
 import { type ColorName, fontFor, useTheme } from '@/theme';
 
 const VARIANTS = {
@@ -21,7 +22,17 @@ interface Props extends TextProps {
   num?: boolean;
 }
 
-export function T({ v = 'body', color = 'text', center, num, style, ...rest }: Props) {
+/** What is written inside, in the user's language. Text made of parts ("of ", 5, " ml") is looked up as one. */
+function inLanguage(language: Language, children: React.ReactNode): React.ReactNode {
+  if (typeof children === 'string') return translate(language, children);
+  if (!Array.isArray(children)) return children;
+  if (children.every(child => typeof child === 'string' || typeof child === 'number')) return translate(language, children.join(''));
+  // Mapped by React, so the parts keep their places without needing keys.
+  return React.Children.map(children, child => (typeof child === 'string' ? translate(language, child) : child));
+}
+
+export function T({ v = 'body', color = 'text', center, num, style, children, ...rest }: Props) {
+  const language = useLanguage();
   const { c } = useTheme();
   // The face follows the weight the text ends up with, its variant's or one set on it.
   const own = StyleSheet.flatten(style);
@@ -41,6 +52,8 @@ export function T({ v = 'body', color = 'text', center, num, style, ...rest }: P
         style,
         face,
       ]}
-    />
+    >
+      {language === 'en-IN' ? children : inLanguage(language, children)}
+    </Text>
   );
 }

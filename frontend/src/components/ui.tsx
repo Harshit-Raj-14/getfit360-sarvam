@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 import { errorMessage, isNetworkError, isServerUnreachable } from '@/api/errors';
 import { useOfflineStatus } from '@/lib/offline';
+import { useTranslate } from '@/i18n';
 import { font, radius, space, useTheme } from '@/theme';
 import { AnimatedPressable, Button, tap, usePressScale } from './Button';
 import { LostCartoon } from './LostCartoon';
@@ -68,6 +69,7 @@ interface FieldProps extends TextInputProps {
 export const Field = React.forwardRef<TextInput, FieldProps>(function Field({ label, suffix, error, style, ...rest }, ref) {
   const { c } = useTheme();
   const [focused, setFocused] = React.useState(false);
+  const tr = useTranslate();
   return (
     <View style={{ gap: 6 }}>
       {label && (
@@ -87,6 +89,7 @@ export const Field = React.forwardRef<TextInput, FieldProps>(function Field({ la
           placeholderTextColor={c.textFaint}
           accessibilityLabel={label}
           {...rest}
+          placeholder={rest.placeholder && tr(rest.placeholder)}
           onFocus={e => {
             setFocused(true);
             rest.onFocus?.(e);
