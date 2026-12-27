@@ -4,7 +4,7 @@ import { enabledProviders } from '../../ai/registry';
 import { authContext, requireAuth } from '../../auth/middleware/authMiddleware';
 import { voiceLimiter } from '../../auth/middleware/rateLimit';
 import { parse } from '../../lib/validation';
-import { AUDIO_TYPES, type AudioType, spokenLanguageCodes, transcribe } from '../../speech/sarvamSpeech';
+import { AUDIO_TYPES, type AudioType, dictate, spokenLanguageCodes, transcribe } from '../../speech/sarvamSpeech';
 import { id, idParams, mealType } from '../schemas';
 import { analyzeMeal, estimateFood, getAnalysis, recommendMeals } from '../services/aiAnalysisService';
 import { coachOnMeal } from '../services/coachService';
@@ -99,6 +99,12 @@ router.post('/recommendations/meals', async (req, res) => {
 router.post('/speech/transcribe', voiceLimiter, async (req, res) => {
   const { audioBase64, mediaType } = parse(transcribeSchema, req.body);
   res.json({ data: await transcribe(audioBase64, mediaType) });
+});
+
+// A spoken message, written out clean for the user to check before sending.
+router.post('/speech/dictate', voiceLimiter, async (req, res) => {
+  const { audioBase64, mediaType } = parse(transcribeSchema, req.body);
+  res.json({ data: await dictate(audioBase64, mediaType) });
 });
 
 // The coach's spoken answer to a meal, in the language the user spoke.

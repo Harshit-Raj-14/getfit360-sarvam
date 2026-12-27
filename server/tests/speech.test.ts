@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { saysRightNumbers, spokenCoachRequest } from '../src/ai/tasks';
 import { env } from '../src/lib/env';
-import { speak, transcribe } from '../src/speech/sarvamSpeech';
+import { dictate, speak, transcribe } from '../src/speech/sarvamSpeech';
 
 beforeEach(() => void (env.SARVAM_API_KEY = 'test-key'));
 afterEach(() => {
@@ -26,6 +26,15 @@ describe('Sarvam speech', () => {
     vi.stubGlobal('fetch', fetchMock);
     expect(await speak('வணக்கம்', 'ta-IN')).toBe('bXAz');
     expect(JSON.parse(String(fetchMock.mock.calls[0]![1]!.body))).toMatchObject({ model: 'bulbul:v4-flash', language_code: 'ta-IN' });
+  });
+
+  it('writes a spoken message out clean with Dictate', async () => {
+    const fetchMock = vi.fn(async (_url: unknown, _init?: RequestInit) => Response.json({ transcript: 'um can I eat rice', text: 'Can I eat rice? ', language_code: 'en-IN' }));
+    vi.stubGlobal('fetch', fetchMock);
+    expect(await dictate(Buffer.from('sound').toString('base64'), 'audio/mp4')).toEqual({ text: 'Can I eat rice?', language: 'en-IN' });
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe('https://api.sarvam.ai/v2/dictate');
+    expect(JSON.parse(String((init!.body as FormData).get('vocabulary')))).toContainEqual({ word: 'roti' });
   });
 
   it('gives a plain message when Sarvam fails, and when there is no key', async () => {

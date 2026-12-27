@@ -57,6 +57,21 @@ export async function transcribe(audioBase64: string, mediaType: AudioType): Pro
   return { text: String(answer.transcript ?? '').trim(), language: answer.language_code ?? null };
 }
 
+/** Kept as said: food words the finishing step might otherwise tidy into something else. */
+const FOOD_WORDS = ['roti', 'dal', 'idli', 'dosa', 'poha', 'upma', 'paneer', 'chaas', 'GetFit 360'];
+
+/**
+ * A spoken message as a person would have typed it: Sarvam Dictate takes out the "umm"s and
+ * false starts and adds punctuation. Up to 30 seconds, in the language that was spoken.
+ */
+export async function dictate(audioBase64: string, mediaType: AudioType): Promise<{ text: string; language: string | null }> {
+  const form = new FormData();
+  form.append('file', new Blob([new Uint8Array(Buffer.from(audioBase64, 'base64'))], { type: mediaType }), `message.${AUDIO_TYPES[mediaType]}`);
+  form.append('vocabulary', JSON.stringify(FOOD_WORDS.map(word => ({ word }))));
+  const answer = await call('/v2/dictate', form);
+  return { text: String(answer.text ?? '').trim(), language: answer.language_code ?? null };
+}
+
 /** Reads a text aloud. Returns an MP3, in Base64. */
 export async function speak(text: string, language: SpokenLanguage): Promise<string> {
   const answer = await call(

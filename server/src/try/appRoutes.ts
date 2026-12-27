@@ -5,7 +5,7 @@ import { runAi } from '../ai/router';
 import { cleanItems, mealImageRequest, mealItems, mealRecommendationsRequest, mealTextRequest, photoKind, spokenCoachRequest } from '../ai/tasks';
 import { AppError } from '../lib/errors';
 import { parse } from '../lib/validation';
-import { AUDIO_TYPES, type AudioType, speak, SPOKEN_LANGUAGES, spokenLanguageCodes, transcribe } from '../speech/sarvamSpeech';
+import { AUDIO_TYPES, type AudioType, dictate, speak, SPOKEN_LANGUAGES, spokenLanguageCodes, transcribe } from '../speech/sarvamSpeech';
 import { sarvam, tryLimits } from './shared';
 
 // The AI routes of the app, for its guest version: the app keeps its data in the browser
@@ -86,6 +86,12 @@ router.post('/recommendations/meals', async (req, res) => {
 router.post('/speech/transcribe', async (req, res) => {
   const { audioBase64, mediaType } = parse(transcribeSchema, req.body);
   res.json({ data: await transcribe(audioBase64, mediaType) });
+});
+
+// A spoken message, written out clean for the user to check before sending.
+router.post('/speech/dictate', async (req, res) => {
+  const { audioBase64, mediaType } = parse(transcribeSchema, req.body);
+  res.json({ data: await dictate(audioBase64, mediaType) });
 });
 
 router.post('/speech/coach', async (req, res) => {
