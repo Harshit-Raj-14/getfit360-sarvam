@@ -11,6 +11,7 @@ import { Screen } from '@/components/Screen';
 import { T } from '@/components/T';
 import { Card, Row, Segmented, ToggleRow } from '@/components/ui';
 import { useCurrentGoal, usePlanToday, useSettings, useShareSummary, useUpdateSettings } from '@/hooks/queries';
+import { LANGUAGES, useLanguage } from '@/i18n';
 import { anyMocked } from '@/lib/config';
 import { confirm } from '@/lib/confirm';
 import { GOAL_TYPES } from '@/lib/meals';
@@ -28,6 +29,7 @@ const APPEARANCES: { value: AppearanceChoice; label: string }[] = [
 export default function More() {
   const { c } = useTheme();
   const appearance = useAppearance();
+  const language = useLanguage();
   const { user, profile, signOut } = useAuth();
   const goal = useCurrentGoal();
   // Only the name of the plan in use is shown: the plan of the day has it.
@@ -163,6 +165,17 @@ export default function More() {
           <Ionicons name="swap-horizontal" size={20} color={c.brand} />
         </Pressable>
       )}
+
+      <Card style={styles.group}>
+        <Row
+          icon="language-outline"
+          title="Language"
+          // Written in the languages themselves, for someone who does not read English.
+          value={language === 'en-IN' ? 'हिन्दी, தமிழ், తెలుగు, বাংলা…' : LANGUAGES.find(l => l.code === language)!.name}
+          onPress={() => router.push('/language')}
+          last
+        />
+      </Card>
 
       <Card style={{ gap: 10 }}>
         <View>
