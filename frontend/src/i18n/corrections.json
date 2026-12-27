@@ -1,0 +1,92 @@
+{
+  "hi-IN": {
+    "Eaten": "खाई गई कैलोरी",
+    "Remaining": "बची कैलोरी",
+    "Burned": "बर्न हुई कैलोरी",
+    "# burned": "# कैलोरी बर्न",
+    "# kcal burned": "# कैलोरी बर्न",
+    "Goal": "लक्ष्य",
+    "Goal # kcal": "लक्ष्य: # kcal",
+    "of # ml": "लक्ष्य: # ml",
+    "of # L": "लक्ष्य: # L",
+    "Diary": "डायरी",
+    "Show only breakfast": "केवल नाश्ता दिखाएँ",
+    "Show only lunch": "केवल दोपहर का भोजन दिखाएँ",
+    "Show only dinner": "केवल रात का भोजन दिखाएँ",
+    "Show only snacks": "केवल शाम का नाश्ता दिखाएँ",
+    "Dinner": "रात का भोजन",
+    "Add": "जोड़ें",
+    "Glass": "गिलास",
+    "Edit": "बदलें",
+    "Edit meal": "भोजन बदलें",
+    "Review": "भोजन जाँचें",
+    "Listening…": "सुन रहे हैं…",
+    "Listening… speak in any Indian language, then tap stop": "सुन रहे हैं… किसी भी भारतीय भाषा में बोलें, फिर स्टॉप दबाएँ",
+    "Working it out…": "गणना हो रही है…",
+    "Listening back…": "आपकी बात समझ रहे हैं…",
+    "Reading your photo… You can switch apps, it carries on.": "आपकी तस्वीर देख रहे हैं… कृपया प्रतीक्षा करें।",
+    "Your coach is thinking…": "आपका फूड कोच सोच रहा है…",
+    "Add to Breakfast": "नाश्ते में जोड़ें",
+    "Add to Lunch": "दोपहर के भोजन में जोड़ें",
+    "Add to Dinner": "रात के भोजन में जोड़ें",
+    "Add to Snacks": "शाम के नाश्ते में जोड़ें",
+    "Added to breakfast": "नाश्ते में जोड़ा गया",
+    "Added to lunch": "दोपहर के भोजन में जोड़ा गया",
+    "Added to dinner": "रात के भोजन में जोड़ा गया",
+    "Added to snacks": "शाम के नाश्ते में जोड़ा गया",
+    "Maintain weight": "वज़न बनाए रखें",
+    "Gain weight": "वज़न बढ़ाएँ",
+    "Trends, streaks, weight": "आपकी प्रगति और वज़न",
+    "Couldn't hear that. Please try again.": "आपकी आवाज़ सुनाई नहीं दी। कृपया फिर से कोशिश करें।",
+    "Log a meal": "भोजन दर्ज करें",
+    "Log": "भोजन दर्ज करें",
+    "Log weight": "वज़न दर्ज करें",
+    "Connect": "जुड़ें",
+    "Activity": "व्यायाम",
+    "Add to meal": "भोजन में जोड़ें"
+  },
+  "bn-IN": {
+    "Add to Lunch": "দুপুরের খাবারে যোগ করুন",
+    "Remaining": "বাকি ক্যালোরি",
+    "Privacy policy": "গোপনীয়তা নীতি",
+    "Work out nutrition": "পুষ্টি হিসাব করুন",
+    "Today": "আজ",
+    "Diary": "ডায়েরি"
+  },
+  "te-IN": {
+    "Dinner": "రాత్రి భోజనం",
+    "Daily average": "రోజువారీ సగటు"
+  },
+  "gu-IN": {
+    "Glass": "ગ્લાસ",
+    "Carbs": "કાર્બોહાઇડ્રેટ"
+  },
+  "ta-IN": {
+    "Cup": "கோப்பை",
+    "Today": "இன்று",
+    "Diary": "டைரி",
+    "Ratings": "ரேட்டிங்",
+    "Remaining": "மீதி கலோரி",
+    "Snacks": "சிற்றுண்டி",
+    "of # ml": "இலக்கு: # ml",
+    "Goal # kcal": "இலக்கு: # kcal"
+  },
+  "pa-IN": {
+    "Calories": "ਕੈਲੋਰੀ"
+  },
+  "od-IN": {
+    "# foods": "#ଟି ଖାଦ୍ୟ",
+    "# food": "#ଟି ଖାଦ୍ୟ",
+    "Diary": "ଡାଏରୀ"
+  },
+  "ml-IN": {
+    "Burned": "എരിച്ച കലോറി",
+    "Diary": "ഡയറി",
+    "Ratings": "റേറ്റിംഗ്",
+    "of # ml": "ലക്ഷ്യം: # ml",
+    "Goal # kcal": "ലക്ഷ്യം: # kcal"
+  },
+  "kn-IN": {
+    "Diary": "ಡೈರಿ"
+  }
+}

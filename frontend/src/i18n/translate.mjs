@@ -12,6 +12,11 @@ const LANGUAGES = ['hi-IN', 'bn-IN', 'gu-IN', 'kn-IN', 'ml-IN', 'mr-IN', 'od-IN'
 const key = process.env.SARVAM_API_KEY ?? /^SARVAM_API_KEY=["']?([^"'\r\n]+)/m.exec(readFileSync(new URL('../../../server/.env', here), 'utf8'))?.[1];
 const read = name => (existsSync(new URL(name, here)) ? JSON.parse(readFileSync(new URL(name, here), 'utf8')) : {});
 const words = read('words.json');
+/** Mistakes found when the translations were checked: these win over Mayura's. */
+const corrections = read('corrections.json');
+/** The letters each language is written in. An answer partly in another Indian script is not used. */
+const SCRIPT = { hi: 'Devanagari', mr: 'Devanagari', bn: 'Bengali', gu: 'Gujarati', kn: 'Kannada', ml: 'Malayalam', od: 'Oriya', pa: 'Gurmukhi', ta: 'Tamil', te: 'Telugu' };
+const wrongScript = (text, to) => [...new Set(Object.values(SCRIPT))].some(script => script !== SCRIPT[to.slice(0, 2)] && new RegExp(`\\p{L}(?<=\\p{Script=${script}})`, 'u').test(text));
 /** Stand in for the numbers of a phrase ("Goal # kcal") while it is translated. */
 const SAMPLES = ['41', '52', '63'];
 
@@ -49,19 +54,22 @@ if (check > 0) {
   console.log(lines.sort().join('\n'));
 } else {
   const done = Object.fromEntries(LANGUAGES.map(to => [to, read(`${to}.json`)]));
+  for (const to of LANGUAGES) for (const [w, text] of Object.entries(done[to])) if (wrongScript(text, to)) delete done[to][w];
   const missing = LANGUAGES.flatMap(to => Object.keys(words).filter(w => !done[to][w]).map(w => [to, w]));
   await each(missing, async ([to, phrase]) => {
     let n = 0;
     let text = await mayura(words[phrase].replace(/#/g, () => SAMPLES[n++]), 'en-IN', to);
-    // A phrase that lost its number stays in English.
+    // An answer that lost its number, or is partly in another script, is not used: the phrase stays in English.
+    if (wrongScript(text, to)) return console.log(`Left out: ${to} ${phrase} (${text})`);
     if (SAMPLES.slice(0, n).some(sample => !text.includes(sample))) return console.log(`Left out: ${to} ${phrase} (${text})`);
     for (const sample of SAMPLES.slice(0, n)) text = text.replace(sample, '#');
-    // A label has no full stop, even when Mayura makes it a sentence.
-    if (!/[.!?]$/.test(phrase)) text = text.replace(/[.।]$/, '');
+    // A label has no full stop, even when Mayura makes it a sentence, and keeps its "…".
+    if (!/[.!?]$/.test(phrase)) text = text.replace(/[.।]+$/, '');
+    if (phrase.endsWith('…')) text += '…';
     done[to][phrase] = text;
   });
   for (const to of LANGUAGES) {
-    const inOrder = Object.fromEntries(Object.keys(words).filter(w => done[to][w]).map(w => [w, done[to][w]]));
+    const inOrder = Object.fromEntries(Object.keys(words).filter(w => corrections[to]?.[w] ?? done[to][w]).map(w => [w, corrections[to]?.[w] ?? done[to][w]]));
     writeFileSync(new URL(`${to}.json`, here), `${JSON.stringify(inOrder, null, 2)}\n`);
   }
   console.log(`${missing.length} phrases asked for`);
