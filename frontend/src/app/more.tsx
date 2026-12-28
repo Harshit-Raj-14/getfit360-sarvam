@@ -11,6 +11,7 @@ import { Screen } from '@/components/Screen';
 import { T } from '@/components/T';
 import { Card, Row, Segmented, ToggleRow } from '@/components/ui';
 import { useCurrentGoal, usePlanToday, useSettings, useShareSummary, useUpdateSettings } from '@/hooks/queries';
+import { useHasCoachVoice } from '@/lib/coachVoice';
 import { LANGUAGES, useLanguage } from '@/i18n';
 import { anyMocked } from '@/lib/config';
 import { confirm } from '@/lib/confirm';
@@ -30,6 +31,7 @@ export default function More() {
   const { c } = useTheme();
   const appearance = useAppearance();
   const language = useLanguage();
+  const ownVoice = useHasCoachVoice();
   const { user, profile, signOut } = useAuth();
   const goal = useCurrentGoal();
   // Only the name of the plan in use is shown: the plan of the day has it.
@@ -173,8 +175,8 @@ export default function More() {
           // Written in the languages themselves, for someone who does not read English.
           value={language === 'en-IN' ? 'हिन्दी, தமிழ், తెలుగు, বাংলা…' : LANGUAGES.find(l => l.code === language)!.name}
           onPress={() => router.push('/language')}
-          last
         />
+        <Row icon="mic-outline" title="Coach's voice" value={ownVoice ? 'Your recording' : undefined} onPress={() => router.push('/coach-voice')} last />
       </Card>
 
       <Card style={{ gap: 10 }}>

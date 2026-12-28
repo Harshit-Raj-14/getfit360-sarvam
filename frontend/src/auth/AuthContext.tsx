@@ -11,6 +11,7 @@ import { homeStillGood, trackHome } from '@/api/home';
 import type { AuthPayload, AuthUser, Home, Me, OtpSent, OtpTarget, Profile } from '@/api/types';
 import { keepHome } from '@/hooks/queries';
 import { startGuest } from '@/auth/guest';
+import { removeCoachVoice } from '@/lib/coachVoice';
 import { anyMocked, isGuest, isMocked } from '@/lib/config';
 import { today } from '@/lib/dates';
 import { signOutOfGoogle } from '@/lib/google';
@@ -106,6 +107,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     clearLastDay();
     clearOnboardingStep();
     AsyncStorage.removeItem(ME_KEY).catch(() => {});
+    void removeCoachVoice();
   }, [queryClient]);
 
   // The account's runs: opened for whoever is signed in. Sending one also logs an activity.

@@ -62,6 +62,7 @@ import type {
   WaterDay,
   WeightLog,
 } from '@/api/types';
+import { coachVoice } from '@/lib/coachVoice';
 import { addDays, today } from '@/lib/dates';
 import { DEFAULT_WEIGHT_KG } from '@/lib/exercise';
 import { pendingId } from '@/lib/offline';
@@ -422,11 +423,12 @@ export const dictateMessage: typeof transcribeSpeech = recording =>
   api.post<Transcript>('/ai/speech/dictate', recording, { noQueue: true, timeoutMs: SPEECH_TIMEOUT_MS });
 
 /** The coach's spoken answer to a meal that is not saved yet. */
-export const coachOnMeal = (meal: { items: MealItem[]; language: string; logDate: string }) =>
+export const coachOnMeal = async (meal: { items: MealItem[]; language: string; logDate: string }) =>
   api.post<CoachAnswer>(
     '/ai/speech/coach',
     {
       language: meal.language,
+      voice: (await coachVoice()) ?? undefined,
       logDate: meal.logDate,
       items: meal.items.map(i => ({ name: i.name, quantity: i.quantity, unit: i.unit, caloriesKcal: i.caloriesKcal, proteinG: i.proteinG })),
     },

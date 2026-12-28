@@ -12,7 +12,7 @@
       "infoPlist": {
         "NSCameraUsageDescription": "GetFit 360 uses the camera to log a meal from a photo.",
         "NSPhotoLibraryUsageDescription": "GetFit 360 lets you pick a meal photo to log and, if you turn on auto-scan, finds the meal photos you take with your camera.",
-        "NSMicrophoneUsageDescription": "GetFit 360 uses the microphone when you speak a meal, or a message to your dietitian."
+        "NSMicrophoneUsageDescription": "GetFit 360 uses the microphone when you speak a meal or a message to your dietitian, or record a voice for your coach."
       },
       "bundleIdentifier": "com.getfit360.app",
       "usesAppleSignIn": true
@@ -156,7 +156,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "GetFit 360 uses the microphone when you speak a meal, or a message to your dietitian.",
+          "microphonePermission": "GetFit 360 uses the microphone when you speak a meal or a message to your dietitian, or record a voice for your coach.",
           "recordAudioAndroid": true,
           "enableBackgroundPlayback": false
         }
