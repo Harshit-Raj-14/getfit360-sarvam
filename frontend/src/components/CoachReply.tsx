@@ -18,8 +18,8 @@ async function soundUri(answer: CoachAnswer): Promise<string> {
 }
 
 /**
- * The coach's answer to a meal logged by voice, spoken in the language the user used and shown
- * as text. It speaks once by itself, about the meal as it was first understood. When it cannot
+ * The coach's answer to a meal, spoken and shown as text: in the language the meal was said in,
+ * or for a photo or typed meal, the Indian language the app is set to. It speaks once by itself, about the meal as it was first understood. When it cannot
  * be had, nothing is shown: the meal can be saved without it.
  */
 export function CoachReply({ items, language, logDate }: { items: MealItem[]; language: string; logDate: string }) {

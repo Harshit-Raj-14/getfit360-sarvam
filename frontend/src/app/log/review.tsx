@@ -15,6 +15,7 @@ import { Screen } from '@/components/Screen';
 import { T } from '@/components/T';
 import { Card, Empty, InlineError, Segmented, Stepper, ToggleRow } from '@/components/ui';
 import { useCreateMeal, useCreatePost, useDeleteMeal, useRelogMeal, useSetMealFavorite, useUpdateMeal } from '@/hooks/queries';
+import { useLanguage } from '@/i18n';
 import { isMocked } from '@/lib/config';
 import { confirm } from '@/lib/confirm';
 import { dayLabel, today } from '@/lib/dates';
@@ -57,6 +58,10 @@ export default function Review() {
   const editing = draft.editId !== null;
   const totals = sumNutrients(draft.items);
   const fromAi = draft.aiAnalysisId !== null;
+  // A photo or a typed meal says nothing about the language to answer in, so the app's own is
+  // used. In English the coach still answers only those who spoke.
+  const language = useLanguage();
+  const coachLanguage = draft.spokenLanguage ?? (fromAi && language !== 'en-IN' ? language : null);
   const saving = create.isPending || update.isPending || post.isPending;
   const photo = draft.photoUri ?? keptPhoto;
   const sharing = draft.shareToCommunity && !!photo && !unsent;
@@ -234,7 +239,7 @@ export default function Review() {
         <Macro label="Fibre" value={totals.fiberG ?? 0} color={c.fiber} />
       </Card>
 
-      {!editing && draft.spokenLanguage && draft.items.length > 0 && <CoachReply items={draft.items} language={draft.spokenLanguage} logDate={draft.logDate} />}
+      {!editing && coachLanguage && draft.items.length > 0 && <CoachReply items={draft.items} language={coachLanguage} logDate={draft.logDate} />}
 
       {fromAi && isMocked('ai') && (
         <InlineError error="Demo mode: this is a sample result, not a real reading of what you typed or photographed. Real analysis needs the app connected to the server." />
