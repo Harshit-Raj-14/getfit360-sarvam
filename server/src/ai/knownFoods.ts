@@ -11,7 +11,24 @@ const chai = SYSTEM_FOODS.find(food => food.name === 'Chai with milk and sugar')
 /** The list's tea less its 10 g of sugar: asked for this one, the AI often gave more than for sweet tea. */
 const CHAI_NO_SUGAR: Food = { ...chai, name: 'Chai without sugar', caloriesKcal: 35, carbsG: 1, sugarG: 0 };
 
-/** Other names for a food in the list. Only names that can mean nothing else: "butter roti" is not a roti. */
+const roti = SYSTEM_FOODS.find(food => food.name === 'Roti / Chapati')!;
+const ghee = SYSTEM_FOODS.find(food => food.name === 'Ghee')!;
+const rice = SYSTEM_FOODS.find(food => food.name === 'Steamed rice')!;
+const chole = SYSTEM_FOODS.find(food => food.name === 'Chole')!;
+/**
+ * Common foods the list does not have, whose numbers also changed from one answer to the next.
+ * Estimates, like the list: a roti takes a teaspoon of ghee or butter, and a plate of chole
+ * bhature is a bowl of chole with two bhature.
+ */
+const MORE: Food[] = [
+  { ...roti, name: 'Ghee roti', servingGrams: 45, caloriesKcal: roti.caloriesKcal + ghee.caloriesKcal, fatG: roti.fatG + ghee.fatG },
+  { ...roti, name: 'Butter roti', servingGrams: 45, caloriesKcal: roti.caloriesKcal + 36, fatG: roti.fatG + 4, sodiumMg: roti.sodiumMg + 30 },
+  { ...rice, name: 'Brown rice', caloriesKcal: 170, proteinG: 4, carbsG: 36, fatG: 1.4, sugarG: 0.4, fiberG: 2.5 },
+  { ...chole, name: 'Bhatura', servingUnit: 'piece', servingGrams: 80, caloriesKcal: 230, proteinG: 5, carbsG: 33, fatG: 9, sugarG: 1.5, fiberG: 1.5, sodiumMg: 250 },
+  { ...chole, name: 'Chole bhature', servingUnit: 'plate', servingGrams: 360, caloriesKcal: 730, proteinG: 22, carbsG: 102, fatG: 27, sugarG: 8, fiberG: 13, sodiumMg: 1000 },
+];
+
+/** Other names for a food in the list. Only names that can mean nothing else: "biryani" could be veg or chicken. */
 const ALSO: Record<string, string[]> = {
   'Roti / Chapati': ['roti', 'chapati', 'chapatti', 'phulka', 'roti chapati', 'chapati roti', 'wheat roti', 'tawa roti'],
   'Plain paratha': ['paratha'],
@@ -45,6 +62,10 @@ const ALSO: Record<string, string[]> = {
   'Sweet lassi': ['lassi'],
   'Buttermilk (chaas)': ['buttermilk', 'chaas', 'chhaas', 'chaach', 'chhachh', 'mattha'],
   Almonds: ['almond', 'badam'],
+  'Ghee roti': ['roti with ghee', 'chapati with ghee', 'ghee chapati'],
+  'Butter roti': ['roti with butter', 'chapati with butter', 'butter chapati'],
+  Bhatura: ['bhature', 'bhatoora', 'bhatura bread'],
+  'Chole bhature': ['chole bhatura', 'chhole bhature', 'chola bhatura', 'chana bhatura'],
 };
 /** Counted by the egg in the list, so "2 omelettes" and "a 2 egg omelette" cannot be told apart. */
 const NOT_BY_NAME = new Set(['Omelette (2 eggs)', 'Egg curry (2 eggs)']);
@@ -58,7 +79,7 @@ const key = (name: string) => {
 };
 
 const byName = new Map<string, Food>();
-for (const food of [...SYSTEM_FOODS, CHAI_NO_SUGAR]) {
+for (const food of [...SYSTEM_FOODS, CHAI_NO_SUGAR, ...MORE]) {
   if (NOT_BY_NAME.has(food.name)) continue;
   for (const name of [food.name, ...(ALSO[food.name] ?? [])]) byName.set(key(name), food);
 }

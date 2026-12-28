@@ -25,13 +25,21 @@ describe('numbers of everyday foods', () => {
     expect(kcal('chicken biryani', 1, 'bowl')).toBe(320);
   });
 
+  it('cover the common foods the list leaves out', () => {
+    expect(kcal('butter roti', 2, 'piece')).toBe(292);
+    expect(kcal('roti with ghee', 1, 'piece')).toBe(155);
+    expect(kcal('brown rice', 1, 'bowl')).toBe(170);
+    expect(kcal('Chole Bhature', 1, 'plate')).toBe(730);
+    expect(kcal('bhature', 2, 'pieces') + kcal('chole', 1, 'bowl')).toBe(730);
+  });
+
   it('go by weight when the words do not say how much', () => {
     expect(kcal('rajma', 1, 'small bowl', 100)).toBe(120);
     expect(kcal('rajma', 1, 'small bowl')).toBe(999);
   });
 
   it('stay as the AI gave them for any other food, however alike its name', () => {
-    for (const name of ['butter roti', 'brown rice', 'biryani', 'chole bhature', 'omelette', 'रोटी']) expect(kcal(name, 1, 'piece', 100)).toBe(999);
+    for (const name of ['tandoori roti', 'biryani', 'chole kulche', 'omelette', 'रोटी']) expect(kcal(name, 1, 'piece', 100)).toBe(999);
   });
 
   it('stay as they were when they were given by the user, or printed', () => {
