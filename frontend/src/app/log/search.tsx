@@ -10,7 +10,7 @@ import { Screen } from '@/components/Screen';
 import { ScorePill } from '@/components/Score';
 import { T } from '@/components/T';
 import { Card, Empty, ErrorState, Field, InlineError, Loading, Segmented } from '@/components/ui';
-import { useAiStatus, useEstimateFood, useFavoriteFoods, useFoodSearch, usePlanToday, useRecentFoods, useToggleFavorite } from '@/hooks/queries';
+import { useAiStatus, useClosestFoods, useEstimateFood, useFavoriteFoods, useFoodSearch, usePlanToday, useRecentFoods, useToggleFavorite } from '@/hooks/queries';
 import { today } from '@/lib/dates';
 import { draftStore, foodPicker, useDraft } from '@/lib/draft';
 import { foodLabel, foodToItem } from '@/lib/nutrition';
@@ -55,12 +55,19 @@ export default function Search() {
     return [...seen.values()].filter(f => !q || `${f.brand ?? ''} ${f.name}`.toLowerCase().includes(q));
   }
 
+  // Nothing by its letters: foods that mean the same are offered instead, from any language.
+  const noneFound = searching && query === text.trim() && !results.isPlaceholderData && results.data?.length === 0;
+  const closest = useClosestFoods(query, noneFound && aiOn && online).data;
+  const suggesting = noneFound && !!closest?.length;
+
   // With nothing logged yet there are no recents, so fall back to the full list.
   const foods =
     !online && !list.data
       ? savedFoods()
       : searching
-        ? results.data
+        ? suggesting
+          ? closest
+          : results.data
         : showFavorites
           ? favorites.data
           : recent.data?.length
@@ -158,6 +165,12 @@ export default function Search() {
             style={{ alignSelf: 'flex-start' }}
           />
         </>
+      )}
+
+      {suggesting && (
+        <T v="label" color="textMuted">
+          Did you mean?
+        </T>
       )}
 
       {waiting ? (

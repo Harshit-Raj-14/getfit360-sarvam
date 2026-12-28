@@ -820,6 +820,7 @@ on('POST', '/ai/analyze', async ({ body }) => {
   // The demo cannot look at a photo, so it never reports a menu.
   return { analysisId: uid(), provider: 'mock', kind: 'meal', items, notes: items.length ? null : 'No food found in that description.' };
 });
+on('POST', '/ai/foods/match', () => ({ names: [] }));
 on('POST', '/ai/foods/estimate', async ({ d, body }) => {
   await wait(900);
   const name = String(body.name ?? '').trim();

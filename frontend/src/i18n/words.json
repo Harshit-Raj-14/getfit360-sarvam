@@ -212,5 +212,6 @@
   "Record again": "Record again",
   "Use the usual voice": "Use the usual voice",
   "Record only your own voice, or someone who has agreed. The recording stays on this device. It is sent to Sarvam only while the coach answers, and is not kept there by us.": "Record only your own voice, or the voice of someone who has agreed. The recording stays on this phone. It is sent to Sarvam only when the coach answers, and we do not store it there.",
-  "days": "days"
+  "days": "days",
+  "Did you mean?": "Did you mean one of these?"
 }

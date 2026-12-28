@@ -212,5 +212,6 @@
   "Record again": "রেকর্ড আবার",
   "Use the usual voice": "সাধারণ কণ্ঠ ব্যবহার করুন",
   "Record only your own voice, or someone who has agreed. The recording stays on this device. It is sent to Sarvam only while the coach answers, and is not kept there by us.": "শুধুমাত্র নিজের কণ্ঠস্বর বা সম্মত ব্যক্তির কণ্ঠস্বর রেকর্ড করুন। রেকর্ডিংটি এই ফোনেই থাকবে। কোচ উত্তর দিলেই সারভামে পাঠানো হয়, এবং আমরা সেখানে সংরক্ষণ করি না।",
-  "days": "দিন"
+  "days": "দিন",
+  "Did you mean?": "আপনি কি এটি খুঁজছেন?"
 }

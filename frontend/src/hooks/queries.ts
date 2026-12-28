@@ -498,6 +498,20 @@ export const useFoodSearch = (search: string) =>
     staleTime: FRESH.search,
   });
 
+/** Foods that mean what was typed, for a search that found none by its letters: "दही" finds Curd. */
+export const useClosestFoods = (search: string, wanted: boolean) =>
+  useQuery({
+    queryKey: ['foods', 'closest', search],
+    enabled: wanted && search.length >= 2 && search.length <= 60,
+    queryFn: async () => {
+      const all = await api.get<Food[]>('/foods?search=&limit=50');
+      const { names } = await api.post<{ names: string[] }>('/ai/foods/match', { query: search, foods: all.map(f => f.name) }, { noQueue: true });
+      return names.flatMap(name => all.find(f => f.name === name) ?? []);
+    },
+    staleTime: FRESH.search,
+    retry: false,
+  });
+
 export const useRecentFoods = () =>
   useQuery({ queryKey: ['foods', 'recent'], queryFn: () => api.get<Food[]>('/foods/recent'), staleTime: FRESH.ownLists });
 

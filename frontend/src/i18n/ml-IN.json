@@ -212,5 +212,6 @@
   "Record again": "വീണ്ടും രേഖപ്പെടുത്തൽ",
   "Use the usual voice": "സാധാരണ ശബ്ദം ഉപയോഗിക്കുക",
   "Record only your own voice, or someone who has agreed. The recording stays on this device. It is sent to Sarvam only while the coach answers, and is not kept there by us.": "നിങ്ങളുടെ സ്വന്തം ശബ്ദമോ സമ്മതിച്ച ഒരാളുടെ ശബ്ദമോ മാത്രം റെക്കോർഡ് ചെയ്യുക. റെക്കോർഡിംഗ് ഈ ഫോണിൽ തന്നെ തുടരും. പരിശീലകൻ മറുപടി നൽകുമ്പോൾ മാത്രമേ അത് സർവ്വത്തിന് അയയ്ക്കൂ, ഞങ്ങൾ അത് അവിടെ സൂക്ഷിക്കില്ല.",
-  "days": "ദിവസം"
+  "days": "ദിവസം",
+  "Did you mean?": "ഇതാണോ നിങ്ങൾ തിരയുന്നത്?"
 }
