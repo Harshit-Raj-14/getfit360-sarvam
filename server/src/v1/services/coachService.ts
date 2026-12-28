@@ -4,12 +4,14 @@ import { spokenCoachRequest } from '../../ai/tasks';
 import { db } from '../../db/client';
 import { profiles } from '../../db/schema';
 import { AppError } from '../../lib/errors';
-import { speak, SPOKEN_LANGUAGES, type SpokenLanguage } from '../../speech/sarvamSpeech';
+import { speakCoach, SPOKEN_LANGUAGES, type SpokenLanguage, type VoiceClip } from '../../speech/sarvamSpeech';
 import { getDay } from './dashboardService';
 
 export interface CoachInput {
   language: SpokenLanguage;
   logDate?: string;
+  /** A recording of the voice to answer in, instead of Bulbul's. */
+  voice?: VoiceClip;
   items: { name: string; quantity: number; unit: string; caloriesKcal: number; proteinG: number }[];
 }
 
@@ -38,5 +40,5 @@ export async function coachOnMeal(userId: string, input: CoachInput) {
   );
   const text = data.reply.trim();
   if (!text) throw new AppError(502, 'AI_PROVIDER_ERROR', 'The coach has no answer right now');
-  return { text, audioBase64: await speak(text, input.language), mediaType: 'audio/mpeg' as const };
+  return { text, audioBase64: await speakCoach(text, input.language, input.voice), mediaType: 'audio/mpeg' as const };
 }

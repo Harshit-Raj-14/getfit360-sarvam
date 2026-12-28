@@ -50,6 +50,8 @@ const transcribeSchema = z.object({
 
 const coachSchema = z.object({
   language: z.enum(spokenLanguageCodes),
+  /** The voice to answer in, recorded by the user. */
+  voice: z.object({ audioBase64: z.string().min(100).max(1_500_000), mediaType: z.enum(Object.keys(AUDIO_TYPES) as [AudioType, ...AudioType[]]) }).optional(),
   logDate: z.iso.date().optional(),
   items: z
     .array(

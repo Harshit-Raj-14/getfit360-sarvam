@@ -5,7 +5,7 @@ import { runAi } from '../ai/router';
 import { cleanItems, mealImageRequest, mealItems, mealRecommendationsRequest, mealTextRequest, photoKind, spokenCoachRequest } from '../ai/tasks';
 import { AppError } from '../lib/errors';
 import { parse } from '../lib/validation';
-import { AUDIO_TYPES, type AudioType, dictate, speak, SPOKEN_LANGUAGES, spokenLanguageCodes, transcribe } from '../speech/sarvamSpeech';
+import { AUDIO_TYPES, type AudioType, dictate, speakCoach, SPOKEN_LANGUAGES, spokenLanguageCodes, transcribe } from '../speech/sarvamSpeech';
 import { sarvam, tryLimits } from './shared';
 
 // The AI routes of the app, for its guest version: the app keeps its data in the browser
@@ -32,6 +32,8 @@ const transcribeSchema = z.object({
 
 const coachSchema = z.object({
   language: z.enum(spokenLanguageCodes),
+  /** The voice to answer in, recorded by the user. */
+  voice: z.object({ audioBase64: z.string().min(100).max(1_500_000), mediaType: z.enum(Object.keys(AUDIO_TYPES) as [AudioType, ...AudioType[]]) }).optional(),
   items: z
     .array(
       z.object({
@@ -95,7 +97,7 @@ router.post('/speech/dictate', async (req, res) => {
 });
 
 router.post('/speech/coach', async (req, res) => {
-  const { language, items } = parse(coachSchema, req.body);
+  const { language, items, voice } = parse(coachSchema, req.body);
   const total = (key: 'caloriesKcal' | 'proteinG') => Math.round(items.reduce((sum, item) => sum + item[key], 0));
   const request = spokenCoachRequest({
     language: SPOKEN_LANGUAGES[language],
@@ -106,7 +108,7 @@ router.post('/speech/coach', async (req, res) => {
   const { data } = await runAi('text', request, [sarvam()]);
   const text = data.reply.trim();
   if (!text) throw new AppError(502, 'AI_PROVIDER_ERROR', 'The coach has no answer right now');
-  res.json({ data: { text, audioBase64: await speak(text, language), mediaType: 'audio/mpeg' } });
+  res.json({ data: { text, audioBase64: await speakCoach(text, language, voice), mediaType: 'audio/mpeg' } });
 });
 
 export default router;

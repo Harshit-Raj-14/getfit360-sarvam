@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { saysRightNumbers, spokenCoachRequest } from '../src/ai/tasks';
 import { env } from '../src/lib/env';
-import { dictate, speak, transcribe } from '../src/speech/sarvamSpeech';
+import { dictate, speak, speakCoach, transcribe } from '../src/speech/sarvamSpeech';
 
 beforeEach(() => void (env.SARVAM_API_KEY = 'test-key'));
 afterEach(() => {
@@ -26,6 +26,21 @@ describe('Sarvam speech', () => {
     vi.stubGlobal('fetch', fetchMock);
     expect(await speak('வணக்கம்', 'ta-IN')).toBe('bXAz');
     expect(JSON.parse(String(fetchMock.mock.calls[0]![1]!.body))).toMatchObject({ model: 'bulbul:v4-flash', language_code: 'ta-IN' });
+  });
+
+  it('answers in the voice the user recorded, and in Bulbul when that fails', async () => {
+    const clip = { audioBase64: Buffer.from('my voice').toString('base64'), mediaType: 'audio/webm' as const };
+    const cloned = vi.fn(async (_url: unknown, _init?: RequestInit) => Response.json({ audio_b64: 'bWluZQ==' }));
+    vi.stubGlobal('fetch', cloned);
+    expect(await speakCoach('नमस्ते', 'hi-IN', clip)).toBe('bWluZQ==');
+    const [url, init] = cloned.mock.calls[0]!;
+    const form = init!.body as FormData;
+    expect(url).toBe('https://api.sarvam.ai/voices/clone');
+    expect([form.get('language_code'), (form.get('ref_audio') as File).name, form.get('voice_id')]).toEqual(['hi-IN', 'voice.webm', null]);
+
+    vi.stubGlobal('fetch', async (url: unknown) => (String(url).endsWith('/voices/clone') ? new Response('bad clip', { status: 400 }) : Response.json({ audios: ['YnVsYnVs'] })));
+    expect(await speakCoach('नमस्ते', 'hi-IN', clip)).toBe('YnVsYnVs');
+    expect(await speakCoach('नमस्ते', 'hi-IN')).toBe('YnVsYnVs');
   });
 
   it('writes a spoken message out clean with Dictate', async () => {

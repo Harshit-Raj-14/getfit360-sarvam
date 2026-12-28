@@ -3,7 +3,8 @@ import { AppError } from '../lib/errors';
 import { logger } from '../lib/logger';
 
 // Sarvam AI's speech models: Saaras turns what the user says into words, Bulbul reads the
-// coach's answer aloud. Neither the recording nor the spoken answer is stored.
+// coach's answer aloud, or voice cloning does, in a voice the user recorded. None of the
+// recordings nor the spoken answer is stored.
 
 const BASE = 'https://api.sarvam.ai';
 const TIMEOUT_MS = 20_000;
@@ -26,7 +27,7 @@ export type SpokenLanguage = keyof typeof SPOKEN_LANGUAGES;
 export const spokenLanguageCodes = Object.keys(SPOKEN_LANGUAGES) as [SpokenLanguage, ...SpokenLanguage[]];
 
 /** What phones and browsers record in, and the file ending that goes with it. */
-export const AUDIO_TYPES = { 'audio/webm': 'webm', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/wav': 'wav', 'audio/mpeg': 'mp3' } as const;
+export const AUDIO_TYPES = { 'audio/webm': 'webm', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/wav': 'wav', 'audio/mpeg': 'mp3', 'audio/aac': 'aac' } as const;
 export type AudioType = keyof typeof AUDIO_TYPES;
 
 async function call(path: string, body: FormData | string): Promise<Record<string, any>> {
@@ -70,6 +71,34 @@ export async function dictate(audioBase64: string, mediaType: AudioType): Promis
   form.append('vocabulary', JSON.stringify(FOOD_WORDS.map(word => ({ word }))));
   const answer = await call('/v2/dictate', form);
   return { text: String(answer.text ?? '').trim(), language: answer.language_code ?? null };
+}
+
+/** A recording of up to 15 seconds of the voice to speak in. It is kept on the user's phone and sent with each request. */
+export interface VoiceClip {
+  audioBase64: string;
+  mediaType: AudioType;
+}
+
+/**
+ * Reads a text aloud in the voice of a recording, in any language, with the voice cloning of
+ * Sarvam's Content Studio. The clip goes with the request, so no voice is saved at Sarvam.
+ */
+async function speakLike(clip: VoiceClip, text: string, language: SpokenLanguage): Promise<string> {
+  const form = new FormData();
+  form.append('ref_audio', new Blob([new Uint8Array(Buffer.from(clip.audioBase64, 'base64'))], { type: clip.mediaType }), `voice.${AUDIO_TYPES[clip.mediaType]}`);
+  form.append('text', text.slice(0, 1000));
+  form.append('language_code', language);
+  form.append('output_audio_codec', 'mp3');
+  const answer = await call('/voices/clone', form);
+  const audio = answer.audio_b64 ?? answer.audio;
+  if (typeof audio !== 'string' || !audio) throw new AppError(502, 'SPEECH_FAILED', 'Voice is busy right now. Try again in a moment');
+  return audio;
+}
+
+/** The coach's answer as sound: in the voice the user recorded, or Bulbul's when there is none or it cannot be used. */
+export async function speakCoach(text: string, language: SpokenLanguage, clip?: VoiceClip): Promise<string> {
+  if (!clip) return speak(text, language);
+  return speakLike(clip, text, language).catch(() => speak(text, language));
 }
 
 /** Reads a text aloud. Returns an MP3, in Base64. */
