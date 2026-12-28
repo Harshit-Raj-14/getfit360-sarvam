@@ -2,7 +2,7 @@
 
 **Say what you ate, in your own language. Your food coach answers aloud.**
 
-GetFit 360 is a health habit app for India. You speak, type or photograph a meal, and it works out the calories and nutrients. When you speak, a coach replies in the same language with an idea for your next meal.
+GetFit 360 is a health habit app for India. You speak, type or photograph a meal, and it works out the calories and nutrients. A coach then replies aloud with an idea for your next meal: in the language you spoke, or for a photo or typed meal, in the Indian language you set the app to.
 
 **[Open the app](https://getfit360-sarvam.vercel.app/app)** (no account needed) or **[just try the voice coach](https://getfit360-sarvam.vercel.app/try)**.
 
@@ -25,6 +25,7 @@ Logging food is the habit people drop first. Most apps expect you to type in Eng
 | **Bulbul** (`bulbul:v4-flash`) | Speaks the coach's reply | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts) |
 | **Sarvam Prism** (`sarvam-prism`) | On the "Try it" page, decides whether someone described a meal before Sarvam 105B is used | [`prism.ts`](server/src/ai/prism.ts) |
 | **Document AI** (Extract, `sarvam-vision-v1`) | Names the foods in a meal photo, or the dishes on a menu | [`sarvamVision.ts`](server/src/ai/providers/sarvamVision.ts) |
+| **Content Studio** (instant voice cloning) | Lets the coach answer in a voice you record, in any of the languages (Profile → Coach's voice). The recording stays on the phone and goes with each request, so no voice is saved at Sarvam. If cloning fails, Bulbul answers | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts), [`coach-voice.tsx`](frontend/src/app/coach-voice.tsx) |
 | **Mayura** (`mayura:v1`) | Translated the app's main screens into 10 Indian languages. The translations ship with the app, so changing language is instant and works offline | [`translate.mjs`](frontend/src/i18n/translate.mjs) |
 | **Dictate** (`/v2/dictate`) | Turns a spoken message to your dietitian into clean text to check and send | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts) |
 
