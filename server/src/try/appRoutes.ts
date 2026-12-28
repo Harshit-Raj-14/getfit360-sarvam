@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
+import { closestFoods } from '../ai/foodMatch';
 import { runAi } from '../ai/router';
 import { cleanItems, mealImageRequest, mealItems, mealRecommendationsRequest, mealTextRequest, photoKind, spokenCoachRequest } from '../ai/tasks';
 import { AppError } from '../lib/errors';
@@ -48,6 +49,9 @@ const coachSchema = z.object({
     .max(30),
 });
 
+/** What was typed in the food search, and the names it may mean. */
+const matchSchema = z.object({ query: z.string().trim().min(2).max(60), foods: z.array(z.string().trim().min(1).max(200)).min(1).max(100) });
+
 const recommendSchema = z.object({ mealType: mealType.optional(), count: z.number().int().min(1).max(3).default(3) });
 
 const router = Router();
@@ -83,6 +87,12 @@ router.post('/recommendations/meals', async (req, res) => {
     .map(s => ({ title: s.title.trim(), mealType: mealType.safeParse(s.mealType).data ?? opts.mealType ?? 'snack', reason: s.reason.trim(), items: cleanItems(s.items) }))
     .filter(s => s.items.length > 0);
   res.json({ data: { analysisId: randomUUID(), provider: 'sarvam', remaining: null, suggestions } });
+});
+
+// Foods by meaning, for a search that found nothing by its letters.
+router.post('/foods/match', async (req, res) => {
+  const { query, foods } = parse(matchSchema, req.body);
+  res.json({ data: { names: await closestFoods(query, foods) } });
 });
 
 router.post('/speech/transcribe', async (req, res) => {

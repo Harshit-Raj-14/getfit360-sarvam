@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
+import { closestFoods } from '../../ai/foodMatch';
 import { enabledProviders } from '../../ai/registry';
 import { authContext, requireAuth } from '../../auth/middleware/authMiddleware';
 import { voiceLimiter } from '../../auth/middleware/rateLimit';
@@ -35,6 +36,9 @@ const analyzeSchema = z.discriminatedUnion('type', [
     autoScan: z.boolean().default(false),
   }),
 ]);
+
+/** What was typed in the food search, and the names it may mean. */
+const matchSchema = z.object({ query: z.string().trim().min(2).max(60), foods: z.array(z.string().trim().min(1).max(200)).min(1).max(100) });
 
 const recommendSchema = z.object({
   mealType: mealType.optional(),
@@ -98,6 +102,12 @@ router.post('/recommendations/meals', async (req, res) => {
 });
 
 // What the user said, as text. The recording is read once and not kept.
+// Foods by meaning, for a search that found nothing by its letters.
+router.post('/foods/match', async (req, res) => {
+  const { query, foods } = parse(matchSchema, req.body);
+  res.json({ data: { names: await closestFoods(query, foods) } });
+});
+
 router.post('/speech/transcribe', voiceLimiter, async (req, res) => {
   const { audioBase64, mediaType } = parse(transcribeSchema, req.body);
   res.json({ data: await transcribe(audioBase64, mediaType) });

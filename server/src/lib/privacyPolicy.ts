@@ -89,7 +89,7 @@ export function privacyPolicy(): PrivacyPolicy {
         ],
         points: [
           'Database and file hosting (Supabase), where your account and logs are stored.',
-          'An AI service (Sarvam AI, in India), which receives the meal description, photo or voice recording you send, returns the foods it found, and speaks the answer of the coach. For that answer it also gets the calories and protein you have left for the day. It is not sent your name, contact details, steps or location.',
+          'An AI service (Sarvam AI, in India), which receives the meal description, photo or voice recording you send, and the food names you search for, returns the foods it found, and speaks the answer of the coach. For that answer it also gets the calories and protein you have left for the day. It is not sent your name, contact details, steps or location.',
           'A map service (Mapbox), if you choose the map look for a run picture. Our server asks it for a map of the area of the run. It is not told who you are.',
           'Google, if you sign in with Google.',
           'Email and text-message services, to send your sign-in codes and the reports you ask for.',
