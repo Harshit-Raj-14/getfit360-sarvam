@@ -26,6 +26,7 @@ Logging food is the habit people drop first. Most apps expect you to type in Eng
 | **Sarvam Prism** (`sarvam-prism`) | On the "Try it" page, decides whether someone described a meal before Sarvam 105B is used | [`prism.ts`](server/src/ai/prism.ts) |
 | **Document AI** (Extract, `sarvam-vision-v1`) | Names the foods in a meal photo, or the dishes on a menu | [`sarvamVision.ts`](server/src/ai/providers/sarvamVision.ts) |
 | **Content Studio** (instant voice cloning) | Lets the coach answer in a voice you record, in any of the languages (Profile → Coach's voice). The recording stays on the phone and goes with each request, so no voice is saved at Sarvam. If cloning fails, Bulbul answers | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts), [`coach-voice.tsx`](frontend/src/app/coach-voice.tsx) |
+| **Token Factory** (`embeddinggemma-2`) | Finds foods by meaning when the letters do not match, so "दही" offers Curd. This is an open model by Google that Sarvam runs; every other model here is Sarvam's own | [`foodMatch.ts`](server/src/ai/foodMatch.ts) |
 | **Mayura** (`mayura:v1`) | Translated the app's main screens into 10 Indian languages. The translations ship with the app, so changing language is instant and works offline | [`translate.mjs`](frontend/src/i18n/translate.mjs) |
 | **Dictate** (`/v2/dictate`) | Turns a spoken message to your dietitian into clean text to check and send | [`sarvamSpeech.ts`](server/src/speech/sarvamSpeech.ts) |
 
