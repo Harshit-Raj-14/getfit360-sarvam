@@ -277,12 +277,24 @@ export function cleanItems(items: AiItem[]) {
 /** Calories the user gave themselves ("a bar, 210 kcal", "200 कैलोरी"): those are kept. */
 const GIVES_CALORIES = /k?cal\b|calorie|कैलोरी|ক্যালোরি|કેલરી|ಕ್ಯಾಲೊರಿ|കലോറി|କ୍ୟାଲୋରୀ|ਕੈਲੋਰੀ|கலோரி|కేలరీ/i;
 
+/** "Without sugar", in the languages the app is spoken to in. */
+const NO_SUGAR =
+  /without sugar|no sugar|sugar[- ]?(?:free|less)|unsweetened|(?:बिना|बगैर) (?:चीनी|शक्कर)|(?:चीनी|शक्कर) के बिना|साखर नसले|बिनसाखर|চিনি ছাড়া|ખાંડ વગર|ਬਿਨਾਂ ਖੰਡ|ਖੰਡ ਤੋਂ ਬਿਨਾਂ|சர்க்கரை இல்லா|చక్కెర లేకుండా|చక్కెర లేని|ಸಕ್ಕರೆ ಇಲ್ಲದ|പഞ്ചസാര ഇല്ലാ|ଚିନି ବିନା/i;
+const TEA = /^(?:masala |milk )?(?:chai|tea)$/i;
+
+/**
+ * The AI sometimes answers just "chai" for "chai without sugar", which has twice the calories.
+ * Only when tea is the one thing in the meal: otherwise the words may be about something else.
+ */
+const unsweetened = (items: AiItem[], text: string) =>
+  items.length === 1 && TEA.test(items[0].name.trim()) && NO_SUGAR.test(text) ? [{ ...items[0], name: 'chai without sugar' }] : items;
+
 /**
  * The foods of a meal, with the same numbers each time for the everyday ones (ai/knownFoods).
  * Numbers that were given are left alone: by the user in their words, or printed on a pack or menu.
  */
 export function mealItems(items: AiItem[], from: { text?: string | null; printed?: boolean }) {
-  const clean = cleanItems(items);
+  const clean = cleanItems(unsweetened(items, from.text ?? ''));
   return from.printed || GIVES_CALORIES.test(from.text ?? '') ? clean : clean.map(withKnownNumbers);
 }
 

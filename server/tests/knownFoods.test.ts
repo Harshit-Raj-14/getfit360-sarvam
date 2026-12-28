@@ -49,6 +49,13 @@ describe('numbers of everyday foods', () => {
     expect(mealItems(roti, { printed: true })[0].caloriesKcal).toBe(999);
   });
 
+  it('keep tea unsweetened when the AI leaves "without sugar" out', () => {
+    const tea = (text: string, ...more: AiItem[]) => mealItems([ai('chai', 1, 'cup'), ...more], { text })[0];
+    for (const text of ['chai without sugar', 'बिना चीनी की चाय', 'চিনি ছাড়া চা', 'சர்க்கரை இல்லாத டீ']) expect(tea(text)).toMatchObject({ name: 'chai without sugar', caloriesKcal: 35 });
+    expect(tea('एक कप चाय').caloriesKcal).toBe(75);
+    expect(tea('chai and a lassi without sugar', ai('lassi', 1, 'glass')).caloriesKcal).toBe(75);
+  });
+
   it('change nothing else about the item', () => {
     const [item] = mealItems([ai('dal', 1, 'bowl')], {});
     expect(item).toMatchObject({ name: 'dal', quantity: 1, unit: 'bowl', grams: 200, proteinG: 9, allergens: ['milk'], dietType: 'veg' });
