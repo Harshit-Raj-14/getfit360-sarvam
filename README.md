@@ -145,7 +145,6 @@ More detail: [server](server/README.md) and [app](frontend/README.md).
 |---|---|
 | `server/` | API: Node, Express, TypeScript, Postgres with Drizzle |
 | `frontend/` | App for Android, iPhone and the web: React Native with Expo |
-| `website/` | [Landing page](https://getfit360-sarvam.vercel.app) |
 
 ## Good to know
 
