@@ -10,8 +10,6 @@ GetFit 360 is a health habit app for India. You speak, type or photograph a meal
 
 **Install the app:** open the link on your Android phone, download the APK (115 MB) and allow the install. Sign up with your email; there is no password, we send a 4-digit code. Setting up a new account can take about 30 seconds.
 
-No Android phone? [Open it in your browser](https://getfit360-sarvam.vercel.app/app) with sample data, no account needed.
-
 ## The app
 
 | Your day | Say it, snap it or type it | Diary |
