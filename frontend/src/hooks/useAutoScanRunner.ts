@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 import { useSettings } from '@/hooks/queries';
-import { autoScanAvailable, scanGallery, watchGallery } from '@/lib/autoScan';
+import { autoScanAvailable, scanGallery, useAutoScan, watchGallery } from '@/lib/autoScan';
 import { DEFAULT_MEAL_TIMES } from '@/lib/reminders';
 
 /**
@@ -12,6 +12,7 @@ import { DEFAULT_MEAL_TIMES } from '@/lib/reminders';
  */
 export function useAutoScanRunner() {
   const settings = useSettings();
+  const { enabled } = useAutoScan();
   // The user's meal times decide which meal a photo goes under. They are read when a meal is
   // found, not waited for: a photo just taken is looked at the moment the app opens.
   const mealTimes = useRef(DEFAULT_MEAL_TIMES);
@@ -20,7 +21,9 @@ export function useAutoScanRunner() {
   });
 
   useEffect(() => {
-    if (!autoScanAvailable) return;
+    // The gallery is watched only while the user wants it: on Android the watching itself can
+    // close the app if the phone's photo storage drops out for a moment.
+    if (!autoScanAvailable || !enabled) return;
     const scan = () => scanGallery(mealTimes.current);
     scan();
     const sub = AppState.addEventListener('change', state => {
@@ -33,5 +36,5 @@ export function useAutoScanRunner() {
       sub.remove();
       unwatch();
     };
-  }, []);
+  }, [enabled]);
 }
