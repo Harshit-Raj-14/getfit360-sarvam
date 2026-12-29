@@ -4,11 +4,31 @@
 
 GetFit 360 is a health habit app for India. You speak, type or photograph a meal, and it works out the calories and nutrients. A coach then replies aloud with an idea for your next meal: in the language you spoke, or for a photo or typed meal, in the Indian language you set the app to.
 
-**[Download the Android app](https://drive.google.com/file/d/1aTlQM8BVMzGsTRYERa_bigQDhUiU3uqL/view?usp=sharing)** (APK, 115 MB)
+### [▶ Watch the demo](https://youtu.be/WA3AdU6Iom0) &nbsp;·&nbsp; [⬇ Download the Android app](https://drive.google.com/file/d/1aTlQM8BVMzGsTRYERa_bigQDhUiU3uqL/view?usp=sharing)
 
-Open the file on your phone, allow the install, and sign up with your email. There is no password: we send a 4-digit code. Setting up a new account can take about 30 seconds.
+[![Watch the GetFit 360 demo on YouTube](docs/demo-video.jpg)](https://youtu.be/WA3AdU6Iom0)
+
+**Install the app:** open the link on your Android phone, download the APK (115 MB) and allow the install. Sign up with your email; there is no password, we send a 4-digit code. Setting up a new account can take about 30 seconds.
 
 No Android phone? [Open it in your browser](https://getfit360-sarvam.vercel.app/app) with sample data, no account needed.
+
+## The app
+
+| Your day | Say it, snap it or type it | Diary |
+|:---:|:---:|:---:|
+| <img src="docs/screen-home.png" width="240" alt="Home screen with calories, nutrients, water and activity for today"> | <img src="docs/screen-log-meal.png" width="240" alt="Logging a meal with the camera, the mic or by typing"> | <img src="docs/screen-diary.png" width="240" alt="Diary with a chart of the week"> |
+
+| Community | Walks and runs |
+|:---:|:---:|
+| <img src="docs/screen-community.png" width="240" alt="A dinner shared with the community, with its nutrition"> | <img src="docs/screen-walk.png" width="240" alt="A 3.20 km walk with its route, pace and time"> |
+
+- **Log a meal** by voice, photo or typing, and correct anything before saving.
+- **Hear the coach** answer aloud in the language you spoke.
+- **Track** calories, protein, carbs, fat, fibre, water, walks and runs.
+- **Check food ratings** for packaged and home foods.
+- **Share** meals with the community and a daily report with your dietitian.
+
+**In Indian languages:**
 
 ![A meal said in Hindi, the home screen in Tamil, a photo of a dosa with the coach's reply in Tamil, and a search for दही that offers Curd](docs/app.jpg)
 
@@ -134,5 +154,5 @@ More detail: [server](server/README.md) and [app](frontend/README.md).
 
 - **Your data:** voice recordings and photos sent for reading are not kept on our server. They are sent to Sarvam to be processed.
 - **Accuracy:** nutrition values are estimates, so every meal can be corrected before it is saved. The coach gives food ideas, not medical advice.
-- **Photo:** the dosa in the picture above is by Marajozkee, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Masala_dosa_01.jpg).
+- **Photo:** the dosa in the Indian languages picture above is by Marajozkee, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Masala_dosa_01.jpg).
 - **Still to do:** the remaining screens in Indian languages, a check of the translations by native speakers, and testing voice on more phones (so far, one Android phone).
