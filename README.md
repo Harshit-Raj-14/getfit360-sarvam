@@ -1,8 +1,7 @@
 # GetFit 360
 
-**Say what you ate, in your own language. Your food coach answers aloud.**
+**GetFit 360 is an all-in-one health app for India:** say your meal in your own 10+ Indian language or snap a photo to get its nutrition, hear a food coach answer your spoken meals aloud, track water and GPS runs, check how healthy a food is, share with a community, and get a daily report for your dietitian.
 
-GetFit 360 is a health habit app for India. You speak, type or photograph a meal, and it works out the calories and nutrients. A coach then replies aloud with an idea for your next meal: in the language you spoke, or for a photo or typed meal, in the Indian language you set the app to.
 
 ### [▶ Watch the demo](https://youtu.be/WA3AdU6Iom0) &nbsp;·&nbsp; [⬇ Download the Android app](https://drive.google.com/file/d/1aTlQM8BVMzGsTRYERa_bigQDhUiU3uqL/view?usp=sharing)
 
