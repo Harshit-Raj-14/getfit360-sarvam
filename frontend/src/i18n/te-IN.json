@@ -213,5 +213,14 @@
   "Use the usual voice": "సాధారణ స్వరం వాడండి",
   "Record only your own voice, or someone who has agreed. The recording stays on this device. It is sent to Sarvam only while the coach answers, and is not kept there by us.": "మీ స్వంత స్వరాన్ని మాత్రమే రికార్డ్ చేయండి లేదా అంగీకరించిన వ్యక్తి యొక్క స్వరాన్ని రికార్డ్ చేయండి. రికార్డింగ్ ఈ ఫోన్‌లోనే ఉంటుంది. కోచ్ సమాధానం ఇచ్చినప్పుడు మాత్రమే అది సర్వంకు పంపబడుతుంది, మేము దానిని అక్కడ నిల్వ చేయము.",
   "days": "రోజులు",
-  "Did you mean?": "మీరు దీని కోసం వెతుకుతున్నారా?"
+  "Did you mean?": "మీరు దీని కోసం వెతుకుతున్నారా?",
+  "Healthy everyday dishes, each rated Good or Excellent. Tap one to add it to your day.": "ఆరోగ్యకరమైన రోజువారీ వంటకాలు, మీకు మంచివి. నేటి ఆహారంలో చేర్చడానికి ఒక వంటకాన్ని ప్రెస్ చేయండి.",
+  "# ideas for breakfast": "అల్పాహారానికి # ఆహార సూచనలు",
+  "# ideas for lunch": "మధ్యాహ్న భోజనానికి # ఆహార సూచనలు",
+  "# ideas for dinner": "రాత్రి భోజనానికి # ఆహార సూచనలు",
+  "# ideas for snacks": "సాయంత్రం అల్పాహారానికి # రకాల సూచనలు",
+  "On goal": "లక్ష్యం చేరింది",
+  "Streak": "వరుస రోజులు",
+  "best #": "గరిష్ఠం #",
+  "Today's weight": "ఈరోజు బరువు"
 }

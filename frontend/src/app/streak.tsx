@@ -12,6 +12,7 @@ import { T } from '@/components/T';
 import { Card, ErrorState, Loading } from '@/components/ui';
 import { useDay, useGoalProgress } from '@/hooks/queries';
 import { useRefreshOnFocus } from '@/hooks/useRefreshOnFocus';
+import { type Language, useLanguage } from '@/i18n';
 import { addDays, fromYmd, shortDate, today, toYmd } from '@/lib/dates';
 import { useTheme } from '@/theme';
 
@@ -19,6 +20,15 @@ import { useTheme } from '@/theme';
 const STREAK_SHOWS = ['dashboard', 'goals'];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** The month in the app's language, or in English when the phone does not know it. */
+function monthName(date: Date, language: Language): string {
+  try {
+    // Phones know Odia as "or", Sarvam as "od".
+    return new Intl.DateTimeFormat(language === 'od-IN' ? 'or-IN' : language, { month: 'long' }).format(date);
+  } catch {
+    return MONTHS[date.getMonth()];
+  }
+}
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 /** "1 day", "4 days". */
@@ -37,6 +47,7 @@ function longestRun(days: ProgressDay[]): number {
 
 /** The logging streak on a calendar: a flame on every logged day, and a band joining the days of the current run. */
 export default function Streak() {
+  const language = useLanguage();
   const { c } = useTheme();
   const todayYmd = today();
   const now = fromYmd(todayYmd);
@@ -154,7 +165,7 @@ export default function Streak() {
             <View style={styles.head}>
               {arrow(1)}
               <T v="strong" center style={{ flex: 1 }}>
-                {MONTHS[first.getMonth()]} {first.getFullYear()}
+                {monthName(first, language)} {first.getFullYear()}
               </T>
               {arrow(-1)}
             </View>
@@ -251,7 +262,7 @@ export default function Streak() {
                 </View>
 
                 <View style={[styles.stats, { borderTopColor: c.border }]}>
-                  <Stat value={`${loggedThisMonth}/${daysSoFar}`} label={`Days logged in ${MONTHS[first.getMonth()]}`} />
+                  <Stat value={`${loggedThisMonth}/${daysSoFar}`} label="Days logged" />
                 </View>
               </>
             )}

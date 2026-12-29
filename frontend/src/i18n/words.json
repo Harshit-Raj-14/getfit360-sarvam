@@ -213,5 +213,14 @@
   "Use the usual voice": "Use the usual voice",
   "Record only your own voice, or someone who has agreed. The recording stays on this device. It is sent to Sarvam only while the coach answers, and is not kept there by us.": "Record only your own voice, or the voice of someone who has agreed. The recording stays on this phone. It is sent to Sarvam only when the coach answers, and we do not store it there.",
   "days": "days",
-  "Did you mean?": "Did you mean one of these?"
+  "Did you mean?": "Did you mean one of these?",
+  "Healthy everyday dishes, each rated Good or Excellent. Tap one to add it to your day.": "Healthy everyday dishes that are good for you. Press a dish to add it to today's food.",
+  "# ideas for breakfast": "# food suggestions for breakfast",
+  "# ideas for lunch": "# food suggestions for lunch",
+  "# ideas for dinner": "# food suggestions for dinner",
+  "# ideas for snacks": "# food suggestions for evening snacks",
+  "On goal": "Target reached",
+  "Streak": "Days in a row",
+  "best #": "highest #",
+  "Today's weight": "Today's body weight"
 }

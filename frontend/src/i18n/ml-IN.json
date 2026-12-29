@@ -213,5 +213,14 @@
   "Use the usual voice": "സാധാരണ ശബ്ദം ഉപയോഗിക്കുക",
   "Record only your own voice, or someone who has agreed. The recording stays on this device. It is sent to Sarvam only while the coach answers, and is not kept there by us.": "നിങ്ങളുടെ സ്വന്തം ശബ്ദമോ സമ്മതിച്ച ഒരാളുടെ ശബ്ദമോ മാത്രം റെക്കോർഡ് ചെയ്യുക. റെക്കോർഡിംഗ് ഈ ഫോണിൽ തന്നെ തുടരും. പരിശീലകൻ മറുപടി നൽകുമ്പോൾ മാത്രമേ അത് സർവ്വത്തിന് അയയ്ക്കൂ, ഞങ്ങൾ അത് അവിടെ സൂക്ഷിക്കില്ല.",
   "days": "ദിവസം",
-  "Did you mean?": "ഇതാണോ നിങ്ങൾ തിരയുന്നത്?"
+  "Did you mean?": "ഇതാണോ നിങ്ങൾ തിരയുന്നത്?",
+  "Healthy everyday dishes, each rated Good or Excellent. Tap one to add it to your day.": "ആരോഗ്യത്തിന് നല്ലതായ എല്ലാ ദിവസവും കഴിക്കാവുന്ന വിഭവങ്ങൾ. ഇന്നത്തെ ഭക്ഷണത്തിൽ ചേർക്കാൻ ഒരു വിഭവത്തിൽ ഒരു സ്പൂൺ ഇടുക.",
+  "# ideas for breakfast": "പ്രഭാതഭക്ഷണത്തിനുള്ള # ഭക്ഷണ നിർദ്ദേശങ്ങൾ",
+  "# ideas for lunch": "ഉച്ചഭക്ഷണത്തിന് # ഭക്ഷണ നിർദ്ദേശങ്ങൾ",
+  "# ideas for dinner": "അത്താഴത്തിന് # ഭക്ഷണ നിർദ്ദേശങ്ങൾ",
+  "# ideas for snacks": "വൈകുന്നേരത്തെ ലഘുഭക്ഷണത്തിനുള്ള # ഭക്ഷണ നിർദ്ദേശങ്ങൾ",
+  "On goal": "ലക്ഷ്യം നേടി",
+  "Streak": "തുടർച്ച",
+  "best #": "കൂടിയത് #",
+  "Today's weight": "ഇന്നത്തെ ഭാരം"
 }

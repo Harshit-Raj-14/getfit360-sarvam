@@ -213,5 +213,14 @@
   "Use the usual voice": "सामान्य आवाज़ इस्तेमाल करें",
   "Record only your own voice, or someone who has agreed. The recording stays on this device. It is sent to Sarvam only while the coach answers, and is not kept there by us.": "केवल अपने ही स्वर को रिकॉर्ड करें, या किसी ऐसे व्यक्ति के स्वर को रिकॉर्ड करें जिसने सहमति दी है। रिकॉर्डिंग इस फ़ोन पर रहेगी। यह केवल तभी सर्वम को प्रेषित किया जाता है जब कोच उत्तर देते हैं, और इसे वहां संग्रहित नहीं किया जाता है।",
   "days": "दिन",
-  "Did you mean?": "क्या आप यह ढूँढ रहे थे?"
+  "Did you mean?": "क्या आप यह ढूँढ रहे थे?",
+  "Healthy everyday dishes, each rated Good or Excellent. Tap one to add it to your day.": "आपके लिए अच्छे, रोज़मर्रा के स्वस्थ व्यंजन। आज के भोजन में इसे शामिल करने के लिए भोजन पर दबाएँ।",
+  "# ideas for breakfast": "नाश्ते के लिए # खाद्य सुझाव",
+  "# ideas for lunch": "दोपहर के भोजन के लिए # व्यंजन सुझाव",
+  "# ideas for dinner": "रात्रिभोज के लिए # खाद्य सुझाव",
+  "# ideas for snacks": "शाम के नाश्ते के लिए # खाद्य सुझाव",
+  "On goal": "लक्ष्य पूरा",
+  "Streak": "लगातार दिन",
+  "best #": "सर्वाधिक #",
+  "Today's weight": "आज का वज़न"
 }

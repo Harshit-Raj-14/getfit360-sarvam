@@ -213,5 +213,14 @@
   "Use the usual voice": "ಸಾಮಾನ್ಯ ಧ್ವನಿ ಬಳಸಿ",
   "Record only your own voice, or someone who has agreed. The recording stays on this device. It is sent to Sarvam only while the coach answers, and is not kept there by us.": "ನಿಮ್ಮ ಸ್ವಂತ ಧ್ವನಿಯನ್ನು ಮಾತ್ರ ರೆಕಾರ್ಡ್ ಮಾಡಿ, ಅಥವಾ ಒಪ್ಪಿಗೆ ನೀಡಿರುವ ವ್ಯಕ್ತಿಯ ಧ್ವನಿಯನ್ನು ಮಾತ್ರ ರೆಕಾರ್ಡ್ ಮಾಡಿ. ಧ್ವನಿಮುದ್ರಣ ಈ ಫೋನಿನಲ್ಲಿಯೇ ಇರುತ್ತದೆ. ತರಬೇತುದಾರರು ಉತ್ತರಿಸಿದಾಗ ಮಾತ್ರ ಅದನ್ನು ಸರ್ವಂಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಅದನ್ನು ನಾವು ಅಲ್ಲಿ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.",
   "days": "ದಿನ",
-  "Did you mean?": "ನೀವು ಇದನ್ನು ಹುಡುಕುತ್ತಿದ್ದೀರಾ?"
+  "Did you mean?": "ನೀವು ಇದನ್ನು ಹುಡುಕುತ್ತಿದ್ದೀರಾ?",
+  "Healthy everyday dishes, each rated Good or Excellent. Tap one to add it to your day.": "ಆರೋಗ್ಯಕ್ಕೆ ಒಳ್ಳೆಯ, ದೈನಂದಿನ ಉಪಯೋಗಿಸಬಹುದಾದ ಪದಾರ್ಥಗಳು. ಇಂದಿನ ಆಹಾರದಲ್ಲಿ ಅದನ್ನು ಸೇರಿಸಲು ಒಂದು ಖಾದ್ಯದ ಮೇಲೆ ಒತ್ತಿರಿ.",
+  "# ideas for breakfast": "ಬೆಳಗಿನ ಉಪಾಹಾರಕ್ಕೆ # ಆಹಾರ ಸಲಹೆಗಳು",
+  "# ideas for lunch": "ಮಧ್ಯಾಹ್ನದ ಊಟಕ್ಕೆ # ಆಹಾರ ಸಲಹೆಗಳು",
+  "# ideas for dinner": "ಭೋಜನಕ್ಕೆ # ಆಹಾರ ಸಲಹೆಗಳು",
+  "# ideas for snacks": "ಸಂಜೆಯ ತಿಂಡಿಗಳಿಗೆ # ಆಹಾರ ಸಲಹೆಗಳು",
+  "On goal": "ಗುರಿ ತಲುಪಿದೆ",
+  "Streak": "ಸತತ ದಿನಗಳು",
+  "best #": "ಗರಿಷ್ಠ #",
+  "Today's weight": "ಇಂದಿನ ತೂಕ"
 }
