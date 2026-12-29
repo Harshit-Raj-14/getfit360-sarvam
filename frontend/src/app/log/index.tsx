@@ -82,7 +82,7 @@ export default function LogMeal() {
     try {
       const inputMethod = heard || spoken ? 'voice' : 'typed';
       const result = await analyze.mutateAsync({ type: 'text', text: (heard ?? text).trim(), inputMethod, mealType: draft.mealType });
-      if (!result.items.length) return setError(result.notes || "We couldn't find any food in that. Try describing it differently.");
+      if (!result.items.length) return setError("We couldn't find any food in that. Say or type what you ate, like 2 rotis and dal.");
       draftStore.patch({ items: result.items, aiAnalysisId: result.analysisId, inputMethod, spokenLanguage: inputMethod === 'voice' ? (heard ? (heardIn ?? null) : spokenLanguage) : null });
       router.replace('/log/review');
     } catch (err) {
@@ -103,7 +103,7 @@ export default function LogMeal() {
       mealType: draft.mealType,
     });
     if (!result.items.length) {
-      return setError(result.notes || "We couldn't see any food or a menu in that photo. Try another one.");
+      return setError("We couldn't see any food or a menu in that photo. Try another one.");
     }
     const photo = { aiAnalysisId: result.analysisId, inputMethod: 'camera' as const, photoUri: file.uri };
     if (result.kind === 'menu') {

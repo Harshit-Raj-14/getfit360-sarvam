@@ -222,5 +222,7 @@
   "On goal": "Target reached",
   "Streak": "Days in a row",
   "best #": "highest #",
-  "Today's weight": "Today's body weight"
+  "Today's weight": "Today's body weight",
+  "We couldn't find any food in that. Say or type what you ate, like 2 rotis and dal.": "We could not find any food in what you said. Please say or type what you ate, for example 2 rotis and dal.",
+  "We couldn't see any food or a menu in that photo. Try another one.": "We could not see any food or menu in that photo. Please try another photo."
 }

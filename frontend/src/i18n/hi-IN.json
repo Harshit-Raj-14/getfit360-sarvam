@@ -222,5 +222,7 @@
   "On goal": "लक्ष्य पूरा",
   "Streak": "लगातार दिन",
   "best #": "सर्वाधिक #",
-  "Today's weight": "आज का वज़न"
+  "Today's weight": "आज का वज़न",
+  "We couldn't find any food in that. Say or type what you ate, like 2 rotis and dal.": "आपने जो कहा उसमें हमें कोई भोजन नहीं मिला। कृपया बताइए या लिखिए कि आपने क्या खाया, उदाहरण के लिए दो रोटियाँ और दाल।",
+  "We couldn't see any food or a menu in that photo. Try another one.": "उस तस्वीर में हमें कोई भोजन या मेन्यू नहीं दिखाई दिया। कृपया कोई और फोटो लेने का प्रयास करें।"
 }
