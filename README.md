@@ -6,6 +6,8 @@ GetFit 360 is a health habit app for India. You speak, type or photograph a meal
 
 **[Open the app](https://getfit360-sarvam.vercel.app/app)** (no account needed) or **[just try the voice coach](https://getfit360-sarvam.vercel.app/try)**.
 
+![A meal said in Hindi, the home screen in Tamil, a photo of a dosa with the coach's reply in Tamil, and a search for दही that offers Curd](docs/app.jpg)
+
 Built for the **Hit the Gym** track of the Sarvam Year-End Hackathon. All of the app's AI runs on Sarvam.
 
 > "दो रोटी, एक कटोरी दाल और एक गिलास छाछ"
@@ -36,7 +38,11 @@ flowchart LR
   P[Photo] --> D[Document AI] --> L
   T[Type] --> L
   L --> R[Review and save]
-  R -- spoken meals --> C[Sarvam 105B writes the reply] --> B[Bulbul speaks it]
+  R --> C[Sarvam 105B writes the reply]
+  C -- usual voice --> B[Bulbul speaks it]
+  C -- a voice you recorded --> K[Content Studio speaks it]
+  F[Search for a food] -- nothing by its letters --> E[Token Factory finds it by meaning]
+  M[Speak to your dietitian] --> N[Dictate writes it out]
 ```
 
 **Languages for voice:** Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and English. The main screens can be shown in the same languages (Profile → Language); the rest of the app is in English for now.
@@ -45,10 +51,10 @@ flowchart LR
 
 - **Show the model the schema.** Sarvam 105B follows a JSON schema when asked for one, but about a third of our meals first came back empty or broken. Writing the schema in the prompt as well, and using `sarvam-105b-conversations`, gave 16 complete answers out of 16.
 - **A document model can read a thali.** Document AI is made for documents, but asking Extract for "foods" worked on 5 of the 6 meal photos we tried. It called mango with flattened rice "khichdi".
-
 - **Check the numbers a model says.** The coach once said 276 aloud for a meal of 376 calories. It now writes digits, and a reply with a wrong number is asked for again: 33 of 33 were right in 11 languages.
 - **Let the model name the food, not invent its numbers.** Sarvam 105B named the same foods every time, but 2 idli and sambar came to anything from 190 to 270 calories. Everyday foods now take their numbers from [one list](server/src/db/seed/systemFoods.ts), and the same words give the same answer.
 - **Give a translator the whole thought.** Mayura turned the label "Fat" into obesity, and "with tips" into money for a waiter. We send it "Dietary fat" and "with some advice" instead ([`words.json`](frontend/src/i18n/words.json)). Sarvam 105B then looked for mistakes, and found a Bengali "add to lunch" that said "lung". Fixes are in [`corrections.json`](frontend/src/i18n/corrections.json).
+- **Search by meaning needs a high bar.** Unrelated words still score up to about 0.87 with the embeddings, so we offer only what is above that. Of 23 food words in 9 languages, the right food was in the first 3 for 20 before that bar; it hides a few of those too.
 - **Prism is a good doorkeeper.** It sorted 18 of 18 test phrases into meal or not a meal, in 7 languages. We turn someone away only when it is at least 80% sure.
 
 These were small checks, not a benchmark.
@@ -124,4 +130,5 @@ More detail: [server](server/README.md) and [app](frontend/README.md).
 
 - **Your data:** voice recordings and photos sent for reading are not kept on our server. They are sent to Sarvam to be processed.
 - **Accuracy:** nutrition values are estimates, so every meal can be corrected before it is saved. The coach gives food ideas, not medical advice.
+- **Photo:** the dosa in the picture above is by Marajozkee, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Masala_dosa_01.jpg).
 - **Still to do:** the remaining screens in Indian languages, a check of the translations by native speakers, and testing voice on real phones.
