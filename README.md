@@ -4,7 +4,11 @@
 
 GetFit 360 is a health habit app for India. You speak, type or photograph a meal, and it works out the calories and nutrients. A coach then replies aloud with an idea for your next meal: in the language you spoke, or for a photo or typed meal, in the Indian language you set the app to.
 
-**[Open the app](https://getfit360-sarvam.vercel.app/app)** (no account needed) or **[just try the voice coach](https://getfit360-sarvam.vercel.app/try)**.
+**[Download the Android app](https://drive.google.com/file/d/1aTlQM8BVMzGsTRYERa_bigQDhUiU3uqL/view?usp=sharing)** (APK, 115 MB)
+
+Open the file on your phone, allow the install, and sign up with your email. There is no password: we send a 4-digit code. Setting up a new account can take about 30 seconds.
+
+No Android phone? [Open it in your browser](https://getfit360-sarvam.vercel.app/app) with sample data, no account needed.
 
 ![A meal said in Hindi, the home screen in Tamil, a photo of a dosa with the coach's reply in Tamil, and a search for दही that offers Curd](docs/app.jpg)
 
@@ -131,4 +135,4 @@ More detail: [server](server/README.md) and [app](frontend/README.md).
 - **Your data:** voice recordings and photos sent for reading are not kept on our server. They are sent to Sarvam to be processed.
 - **Accuracy:** nutrition values are estimates, so every meal can be corrected before it is saved. The coach gives food ideas, not medical advice.
 - **Photo:** the dosa in the picture above is by Marajozkee, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Masala_dosa_01.jpg).
-- **Still to do:** the remaining screens in Indian languages, a check of the translations by native speakers, and testing voice on real phones.
+- **Still to do:** the remaining screens in Indian languages, a check of the translations by native speakers, and testing voice on more phones (so far, one Android phone).
